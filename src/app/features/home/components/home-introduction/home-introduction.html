@@ -1,0 +1,25 @@
+<section class="introduction" id="components" aria-labelledby="introduction-title">
+  <div class="introduction__heading">
+    <p class="eyebrow">Built to be opened</p>
+    <h2 id="introduction-title">A library is more useful when you can touch the pages.</h2>
+  </div>
+
+  <div class="introduction__body" id="about">
+    <p class="introduction__statement">
+      Grimoire is a practical collection of interface components for developers who want a clearer
+      path from reference to implementation.
+    </p>
+
+    <ol class="steps">
+      @for (step of steps; track step.number) {
+        <li class="step">
+          <span class="step__number">{{ step.number }}</span>
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

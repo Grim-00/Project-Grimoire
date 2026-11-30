@@ -1,59 +1,51 @@
-# ProjectGrimoire
+# Project Grimoire
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.6.
+**Project Grimoire** è una libreria interattiva di componenti UI pensata per sviluppatori. Il nome richiama sia l'alias dell'autore, *Grim*, sia l'idea di un grimorio: una raccolta di elementi pronti da esplorare, adattare e riutilizzare.
 
-## Development server
+L'obiettivo è rendere ogni componente più di un semplice snippet: chi visita il sito potrà partire da preset creati dall'autore, osservarne il risultato e modificarli direttamente per ottenere una variante adatta al proprio progetto.
 
-To start a local development server, run:
+## Visione del prodotto
 
-```bash
-ng serve
-```
+Grimoire raccoglierà componenti comuni dell'interfaccia — ad esempio header, hero, button e sezioni di layout — disponibili come preset per Angular e React.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Per ogni componente, l'esperienza prevista è:
 
-## Code scaffolding
+- visualizzare il componente e le sue varianti;
+- scegliere un preset come punto di partenza;
+- modificare dal vivo HTML, CSS/SCSS e linguaggi derivati supportati;
+- vedere immediatamente l'anteprima delle modifiche;
+- copiare il codice del componente da riutilizzare nel proprio progetto;
+- creare e confrontare più versioni dello stesso componente in base a esigenze diverse.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+L'obiettivo non è solo catalogare componenti, ma offrire uno spazio pratico di sperimentazione: una libreria dove adattare rapidamente design e codice prima di integrarli in un'applicazione reale.
 
-```bash
-ng generate component component-name
-```
+## Stato attuale
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Il progetto è inizializzato con Angular 22. L'implementazione della libreria, dei preset e dell'editor live verrà definita e sviluppata progressivamente; al momento il focus è stabilire basi solide, testabili, accessibili e manutenibili.
 
-```bash
-ng generate --help
-```
+## Sviluppo locale
 
-## Building
-
-To build the project run:
+Per avviare il server di sviluppo:
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+L'applicazione sarà disponibile su `http://localhost:4200/` e si aggiornerà automaticamente durante le modifiche.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Comandi utili
 
 ```bash
-ng test
+# Build di produzione
+npm run build
+
+# Test unitari
+npm test
 ```
 
-## Running end-to-end tests
+## Principi tecnici
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Angular moderno con componenti standalone, signal e TypeScript strict;
+- componenti piccoli, riutilizzabili e accessibili;
+- conformità WCAG AA e verifiche AXE;
+- architettura pronta a crescere verso preset e output sia Angular sia React.

@@ -1,0 +1,57 @@
+<form
+  class="search-field"
+  [class.search-field--terminal]="appearance() === 'terminal'"
+  role="search"
+  (submit)="submitSearch($event)"
+>
+  @if (appearance() === 'terminal') {
+    <span class="search-field__command" aria-hidden="true">grim\grimoire></span>
+  } @else {
+    <svg
+      class="search-field__icon"
+      xmlns="http://www.w3.org/2000/svg"
+      width="22"
+      height="22"
+      viewBox="0 0 30 30"
+      aria-hidden="true"
+    >
+      <path
+        d="M13 3C7.489 3 3 7.489 3 13s4.489 10 10 10a9.95 9.95 0 0 0 6.322-2.264l5.971 5.971a1 1 0 1 0 1.414-1.414l-5.97-5.97A9.95 9.95 0 0 0 23 13c0-5.511-4.489-10-10-10m0 2c4.43 0 8 3.57 8 8s-3.57 8-8 8-8-3.57-8-8 3.57-8 8-8"
+      />
+    </svg>
+  }
+
+  <div class="terminal-input">
+    <input
+      class="search-field__input"
+      type="search"
+      name="component-query"
+      autocomplete="off"
+      spellcheck="false"
+      [placeholder]="placeholder()"
+      [value]="query()"
+      aria-label="Search components"
+      (input)="updateQuery($event); syncCaret($event)"
+      (click)="syncCaret($event)"
+      (keyup)="syncCaret($event)"
+      (select)="syncCaret($event)"
+      (focus)="isFocused.set(true); syncCaret($event)"
+      (blur)="isFocused.set(false)"
+    />
+
+    <span class="terminal-input__mirror" aria-hidden="true">
+      @if (query()) {
+        <span>{{ beforeCursor() }}</span>
+        @if (showCursor()) {
+          <span class="terminal-caret"></span>
+        }
+        <span>{{ afterCursor() }}</span>
+      } @else {
+        @if (showCursor()) {
+          <span class="terminal-caret"></span>
+        }
+        <span class="terminal-placeholder">{{ placeholder() }}</span>
+      }
+    </span>
+  </div>
+</form>

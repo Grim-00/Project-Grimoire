@@ -1,0 +1,61 @@
+<div class="category-layout">
+  <aside class="sidebar">
+    <nav class="sidebar__content">
+      @for (category of categories; track category.id) {
+        <a
+          class="nav-link"
+          [routerLink]="category.url"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >{{ category.name }}</a
+        >
+      }
+    </nav>
+  </aside>
+
+  <div class="category-page">
+    @if (category(); as currentCategory) {
+      <main class="category-content">
+        <header class="category-header">
+          <a routerLink="/library" class="back-link"> ← Back to library </a>
+
+          <p class="category-eyebrow">/ library / {{ currentCategory.kind }}</p>
+
+          <h1>{{ currentCategory.name }}</h1>
+          <p class="category-description">
+            {{ currentCategory.description }}
+          </p>
+        </header>
+
+        <section class="presets-grid">
+          @for (preset of currentCategory.presets; track preset.id) {
+            <article class="preset-card">
+              <h2>{{ preset.name }}</h2>
+              <p>{{ preset.description }}</p>
+
+              <div class="preset-preview">
+                <ng-container *ngComponentOutlet="preset.previewComponent" />
+              </div>
+
+              <!-- <div class="preset-code">
+                <details>
+                  <summary>HTML</summary>
+                  <pre><code class="hljs" [innerHTML]="preset.html | syntaxHighlight: 'xml'"></code></pre>
+                </details>
+
+                <details>
+                  <summary>CSS</summary>
+                  <pre><code class="hljs" [innerHTML]="preset.css | syntaxHighlight: 'css'"></code></pre>
+                </details>
+              </div> -->
+
+              <app-code-viewer [html]="preset.html" [css]="preset.css" />
+            </article>
+          } @empty {
+            <p>No presets available yet.</p>
+          }
+        </section>
+      </main>
+    }
+  </div>
+</div>

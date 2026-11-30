@@ -1,0 +1,86 @@
+<main class="container--wide library-page" id="main-content" tabindex="-1">
+  <section class="library-banner" aria-labelledby="library-title">
+    <div class="container library-banner__content">
+      <div class="library-banner__heading">
+        <p class="library-banner__eyebrow">/ component library</p>
+        <h1 id="library-title">Explore the Grimoire</h1>
+        <p>
+          Find a usable starting point, inspect the implementation, then make each detail fit your
+          project.
+        </p>
+      </div>
+
+      <div class="library-banner__search">
+        <app-search-bar
+          appearance="terminal"
+          [query]="query()"
+          (queryChange)="updateQuery($event)"
+          (searchSubmitted)="scrollToComponentIndex(componentIndex)"
+        />
+        <p class="library-banner__results" aria-live="polite">
+          {{ filteredComponents().length }} components available
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    #componentIndex
+    class="library-content section"
+    aria-labelledby="component-index-title"
+    tabindex="-1"
+  >
+    <div class="container container--wide library-content__container">
+      <div class="library-content__heading">
+        <div>
+          <p class="library-content__eyebrow">/ index</p>
+          <h2 id="component-index-title">Component index</h2>
+        </div>
+        <p>Each preset is an editable starting point, not a fixed solution.</p>
+      </div>
+
+      @if (filteredComponents().length) {
+        <div class="component-grid">
+          @for (category of filteredComponents(); track category.id) {
+            <a [routerLink]="category.url" class="component-card">
+              <div
+                class="component-card__preview"
+                [class]="'component-card__preview component-card__preview--' + category.kind"
+                aria-hidden="true"
+              >
+                @switch (category.kind) {
+                  @case ('button') {
+                    <span class="preview-button">Get started</span>
+                  }
+                  @case ('hero') {
+                    <span class="preview-line preview-line--wide"></span>
+                    <span class="preview-line"></span>
+                    <span class="preview-button">Start building</span>
+                  }
+                  @case ('header') {
+                    <span class="preview-logo">G</span>
+                    <span class="preview-nav">Library&nbsp;&nbsp;About</span>
+                  }
+                  @case ('banner') {
+                    <span class="preview-label">/ library</span>
+                    <span class="preview-search">Search components</span>
+                  }
+                }
+              </div>
+
+              <div class="component-card__content">
+                <h3>{{ category.name }}</h3>
+                <p>{{ category.description }}</p>
+              </div>
+            </a>
+          }
+        </div>
+      } @else {
+        <div class="library-empty" role="status">
+          <p>No components match “{{ query() }}”.</p>
+          <button type="button" (click)="updateQuery('')">Clear search</button>
+        </div>
+      }
+    </div>
+  </section>
+</main>

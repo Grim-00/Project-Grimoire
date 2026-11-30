@@ -1,0 +1,1 @@
+export type ComponentKind = 'banner' | 'button' | 'header' | 'hero';
