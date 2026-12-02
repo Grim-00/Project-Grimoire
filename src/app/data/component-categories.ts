@@ -20,7 +20,7 @@ export const COMPONENT_CATEGORIES: readonly ComponentCategory[] = [
       {
         id: 'primary-button',
         name: 'Primary Button',
-        description: 'A simple primaryy button.',
+        description: 'A simple primary button.',
         html: PRIMARY_BUTTON_HTML,
         css: PRIMARY_BUTTON_CSS,
         previewComponent: PrimaryButtonPreview

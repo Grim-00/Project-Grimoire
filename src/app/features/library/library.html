@@ -11,12 +11,8 @@
       </div>
 
       <div class="library-banner__search">
-        <app-search-bar
-          appearance="terminal"
-          [query]="query()"
-          (queryChange)="updateQuery($event)"
-          (searchSubmitted)="scrollToComponentIndex(componentIndex)"
-        />
+        <app-search-bar appearance="terminal" [query]="query()" (queryChange)="updateQuery($event)"
+          (searchSubmitted)="scrollToComponentIndex(componentIndex)" />
         <p class="library-banner__results" aria-live="polite">
           {{ filteredComponents().length }} components available
         </p>
@@ -24,12 +20,7 @@
     </div>
   </section>
 
-  <section
-    #componentIndex
-    class="library-content section"
-    aria-labelledby="component-index-title"
-    tabindex="-1"
-  >
+  <section #componentIndex class="library-content section" aria-labelledby="component-index-title" tabindex="-1">
     <div class="container container--wide library-content__container">
       <div class="library-content__heading">
         <div>
@@ -40,46 +31,43 @@
       </div>
 
       @if (filteredComponents().length) {
-        <div class="component-grid">
-          @for (category of filteredComponents(); track category.id) {
-            <a [routerLink]="category.url" class="component-card">
-              <div
-                class="component-card__preview"
-                [class]="'component-card__preview component-card__preview--' + category.kind"
-                aria-hidden="true"
-              >
-                @switch (category.kind) {
-                  @case ('button') {
-                    <span class="preview-button">Get started</span>
-                  }
-                  @case ('hero') {
-                    <span class="preview-line preview-line--wide"></span>
-                    <span class="preview-line"></span>
-                    <span class="preview-button">Start building</span>
-                  }
-                  @case ('header') {
-                    <span class="preview-logo">G</span>
-                    <span class="preview-nav">Library&nbsp;&nbsp;About</span>
-                  }
-                  @case ('banner') {
-                    <span class="preview-label">/ library</span>
-                    <span class="preview-search">Search components</span>
-                  }
-                }
-              </div>
+      <div class="component-grid">
+        @for (category of filteredComponents(); track category.id) {
+        <a [routerLink]="category.url" class="component-card">
+          <div class="component-card__preview"
+            [class]="'component-card__preview component-card__preview--' + category.kind" aria-hidden="true">
+            @switch (category.kind) {
+            @case ('button') {
+            <span class="preview-button">Get started</span>
+            }
+            @case ('hero') {
+            <span class="preview-line preview-line--wide"></span>
+            <span class="preview-line"></span>
+            <span class="preview-button">Start building</span>
+            }
+            @case ('header') {
+            <span class="preview-logo">G</span>
+            <span class="preview-nav">Library&nbsp;&nbsp;About</span>
+            }
+            @case ('banner') {
+            <span class="preview-label">/ library</span>
+            <span class="preview-search">Search components</span>
+            }
+            }
+          </div>
 
-              <div class="component-card__content">
-                <h3>{{ category.name }}</h3>
-                <p>{{ category.description }}</p>
-              </div>
-            </a>
-          }
-        </div>
+          <div class="component-card__content">
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.description }}</p>
+          </div>
+        </a>
+        }
+      </div>
       } @else {
-        <div class="library-empty" role="status">
-          <p>No components match “{{ query() }}”.</p>
-          <button type="button" (click)="updateQuery('')">Clear search</button>
-        </div>
+      <div class="library-empty" role="status">
+        <p>No components match “{{ query() }}”.</p>
+        <button type="button" (click)="updateQuery('')">Clear search</button>
+      </div>
       }
     </div>
   </section>
