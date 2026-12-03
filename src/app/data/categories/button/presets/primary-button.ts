@@ -26,4 +26,14 @@ export const PRIMARY_BUTTON_CSS = `
   template: PRIMARY_BUTTON_HTML,
   styles: [PRIMARY_BUTTON_CSS],
 })
-export class PrimaryButtonPreview {}
+export class PrimaryButtonPreview { }
+
+export const PRIMARY_BUTTON_PRESET = {
+  id: 'primary-button',
+  name: 'Primary Button',
+  description: 'A simple primary button.',
+  subcategoryIds: ['essential'],
+  html: PRIMARY_BUTTON_HTML,
+  css: PRIMARY_BUTTON_CSS,
+  previewComponent: PrimaryButtonPreview
+}

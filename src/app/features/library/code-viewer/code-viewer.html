@@ -1,34 +1,32 @@
 <div class="code-viewer">
   <div class="code-tabs" aria-label="Code language">
-    <button
-      type="button"
-      class="code-tab"
-      [class.active]="activeTab() === 'html'"
-      [attr.aria-pressed]="activeTab() === 'html'"
-      (click)="selectTab('html')"
-    >
+    <button type="button" class="code-tab" [class.active]="activeTab() === 'html'"
+      [attr.aria-pressed]="activeTab() === 'html'" (click)="selectTab('html')">
       HTML
     </button>
 
-    <button
-      type="button"
-      class="code-tab"
-      [class.active]="activeTab() === 'css'"
-      [attr.aria-pressed]="activeTab() === 'css'"
-      (click)="selectTab('css')"
-    >
+    <button type="button" class="code-tab" [class.active]="activeTab() === 'css'"
+      [attr.aria-pressed]="activeTab() === 'css'" (click)="selectTab('css')">
       CSS
     </button>
+
+    @if (javascript()) {
+    <button type="button" class="code-tab" [class.active]="activeTab() === 'javascript'"
+      (click)="selectTab('javascript')">JS</button>
+    }
   </div>
 
   <div class="code-panel">
     @switch (activeTab()) {
-      @case ('html') {
-        <pre><code class="hljs" [innerHTML]="html() | syntaxHighlight: 'xml'"></code></pre>
-      }
-      @case ('css') {
-        <pre><code class="hljs" [innerHTML]="css() | syntaxHighlight: 'css'"></code></pre>
-      }
+    @case ('html') {
+    <pre><code class="hljs" [innerHTML]="html() | syntaxHighlight: 'xml'"></code></pre>
+    }
+    @case ('css') {
+    <pre><code class="hljs" [innerHTML]="css() | syntaxHighlight: 'css'"></code></pre>
+    }
+    @case ('javascript') {
+    <pre><code class="hljs" [innerHTML]="javascript() | syntaxHighlight: 'javascript'"></code></pre>
+    }
     }
   </div>
 </div>

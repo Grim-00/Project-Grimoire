@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router'
-import { COMPONENT_CATEGORIES } from '../../data/component-categories'
+import { COMPONENT_CATEGORIES } from '../../data/category-catalog'
 
 const componentCategoryRoutes: Routes = COMPONENT_CATEGORIES.map((category) => ({
   path: category.id,

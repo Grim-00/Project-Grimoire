@@ -2,60 +2,114 @@
   <aside class="sidebar">
     <nav class="sidebar__content">
       @for (category of categories; track category.id) {
-        <a
-          class="nav-link"
-          [routerLink]="category.url"
-          routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: true }"
-          >{{ category.name }}</a
-        >
+      <a class="nav-link" [routerLink]="category.url" routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        {{ category.name }}
+      </a>
       }
     </nav>
   </aside>
 
   <div class="category-page">
+
     @if (category(); as currentCategory) {
-      <main class="category-content">
-        <header class="category-header">
-          <a routerLink="/library" class="back-link"> ← Back to library </a>
+    <main class="category-content">
 
-          <p class="category-eyebrow">/ library / {{ currentCategory.kind }}</p>
+      <header class="category-header">
+        <a routerLink="/library" class="back-link">
+          ← Back to library
+        </a>
 
-          <h1>{{ currentCategory.name }}</h1>
-          <p class="category-description">
-            {{ currentCategory.description }}
-          </p>
-        </header>
+        <p class="category-eyebrow">
+          / library / {{ currentCategory.kind }}
+        </p>
 
-        <section class="presets-grid">
-          @for (preset of currentCategory.presets; track preset.id) {
-            <article class="preset-card">
-              <h2>{{ preset.name }}</h2>
-              <p>{{ preset.description }}</p>
+        <h1>{{ currentCategory.name }}</h1>
 
-              <div class="preset-preview">
-                <ng-container *ngComponentOutlet="preset.previewComponent" />
-              </div>
+        <p class="category-description">
+          {{ currentCategory.description }}
+        </p>
+      </header>
 
-              <!-- <div class="preset-code">
-                <details>
-                  <summary>HTML</summary>
-                  <pre><code class="hljs" [innerHTML]="preset.html | syntaxHighlight: 'xml'"></code></pre>
-                </details>
+      @if (currentCategory.subcategories?.length) {
+      <nav class="subcategory-filters" aria-label="Filter presets">
+        <button type="button" class="subcategory-filter" [class.active]="selectedSubcategory() === 'all'"
+          [attr.aria-pressed]="selectedSubcategory() === 'all'" (click)="selectSubcategory('all')">
+          All
+        </button>
 
-                <details>
-                  <summary>CSS</summary>
-                  <pre><code class="hljs" [innerHTML]="preset.css | syntaxHighlight: 'css'"></code></pre>
-                </details>
-              </div> -->
+        @for (
+        subcategory of currentCategory.subcategories;
+        track subcategory.id
+        ) {
+        <button type="button" class="subcategory-filter" [class.active]="selectedSubcategory() === subcategory.id"
+          [attr.aria-pressed]="selectedSubcategory() === subcategory.id" (click)="selectSubcategory(subcategory.id)">
+          {{ subcategory.name }}
+        </button>
+        }
+      </nav>
+      }
 
-              <app-code-viewer [html]="preset.html" [css]="preset.css" />
-            </article>
-          } @empty {
-            <p>No presets available yet.</p>
-          }
-        </section>
-      </main>
+      <p class="preset-count">
+        {{ filteredPresets().length }} components
+      </p>
+
+      <section class="presets-grid">
+        @for (preset of filteredPresets(); track preset.id) {
+        <article class="preset-card">
+
+          <h2>{{ preset.name }}</h2>
+          <p>{{ preset.description }}</p>
+
+          <div class="preset-preview">
+            <ng-container *ngComponentOutlet="preset.previewComponent" />
+          </div>
+
+          <app-code-viewer [html]="preset.html" [css]="preset.css" [javascript]="preset.javascript" />
+
+        </article>
+        } @empty {
+        <p class="empty-state">
+          No presets available in this section.
+        </p>
+        }
+      </section>
+
+    </main>
+    } @else {
+    <main class="category-content">
+      @switch (state().status) {
+      @case ('loading') {
+      <div class="category-status" role="status">
+        <div class="loading-spinner"></div>
+        <p>Loading components...</p>
+      </div>
+      }
+
+      @case ('not-found') {
+      <div class="category-status">
+        <h2>Category not found</h2>
+        <p>The requested category does not exist.</p>
+
+        <a routerLink="/library" class="back-link">
+          ← Back to library
+        </a>
+      </div>
+      }
+
+      @case ('error') {
+      <div class="category-status" role="alert">
+        <h2>Something went wrong</h2>
+        <p>Unable to load this category.</p>
+
+        <a routerLink="/library" class="back-link">
+          ← Back to library
+        </a>
+      </div>
+      }
+      }
+    </main>
     }
+
   </div>
 </div>

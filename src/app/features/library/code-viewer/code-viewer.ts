@@ -1,7 +1,7 @@
 import { Component, input, signal } from '@angular/core';
 import { SyntaxHighlightPipe } from '../../../shared/pipes/syntax-highlight.pipe';
 
-type CodeTab = 'html' | 'css'
+type CodeTab = 'html' | 'css' | 'scss' | 'javascript'
 
 @Component({
   imports: [SyntaxHighlightPipe],
@@ -12,6 +12,7 @@ type CodeTab = 'html' | 'css'
 export class CodeViewer {
   readonly html = input.required<string>()
   readonly css = input.required<string>()
+  readonly javascript = input<string>()
 
   protected readonly activeTab = signal<CodeTab>('html')
 
