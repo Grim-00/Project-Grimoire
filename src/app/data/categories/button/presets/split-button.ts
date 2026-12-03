@@ -240,5 +240,6 @@ export const SPLIT_BUTTON_PRESET: ComponentPreset = {
     html: SPLIT_BUTTON_HTML,
     css: SPLIT_BUTTON_CSS,
     javascript: SPLIT_BUTTON_JS,
-    previewComponent: SplitButtonPreview
+    previewComponent: SplitButtonPreview,
+    previewMinHeight: 280
 }

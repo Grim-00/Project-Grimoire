@@ -65,5 +65,7 @@ export const GLOW_BUTTON_PRESET: ComponentPreset = {
   subcategoryIds: ['styled'],
   html: GLOW_BUTTON_HTML,
   css: GLOW_BUTTON_CSS,
-  previewComponent: GlowButtonPreview
+  previewComponent: GlowButtonPreview,
+
+  defaultPreviewEnvironmentId: 'dark',
 }

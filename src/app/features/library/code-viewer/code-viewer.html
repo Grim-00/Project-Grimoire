@@ -25,7 +25,7 @@
     <pre><code class="hljs" [innerHTML]="css() | syntaxHighlight: 'css'"></code></pre>
     }
     @case ('javascript') {
-    <pre><code class="hljs" [innerHTML]="javascript() | syntaxHighlight: 'javascript'"></code></pre>
+    <pre><code class="hljs" [innerHTML]="(javascript() ?? '') | syntaxHighlight: 'javascript'"></code></pre>
     }
     }
   </div>

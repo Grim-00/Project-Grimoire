@@ -1,12 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core'
 import { RouterLink, ActivatedRoute, RouterLinkActive } from '@angular/router'
 import { ComponentCategory, ComponentCategorySummary } from '../../../models/components/component-category'
-import { NgComponentOutlet } from '@angular/common'
-import { SyntaxHighlightPipe } from '../../../shared/pipes/syntax-highlight.pipe'
 import { CodeViewer } from '../code-viewer/code-viewer'
 import { CategoryService } from '../../../services/category.service'
 import { toSignal } from '@angular/core/rxjs-interop'
 import { catchError, distinctUntilChanged, from, map, of, startWith, switchMap } from 'rxjs'
+import { ComponentPreview } from '../component-preview/component-preview'
 
 type CategoryPageState =
   | { status: 'loading' }
@@ -14,7 +13,7 @@ type CategoryPageState =
   | { status: 'not-found' }
   | { status: 'error' }
 @Component({
-  imports: [RouterLink, RouterLinkActive, NgComponentOutlet, CodeViewer],
+  imports: [RouterLink, RouterLinkActive, ComponentPreview, CodeViewer],
   selector: 'app-component-category-page',
   styleUrl: './component-category-page.scss',
   templateUrl: './component-category-page.html',

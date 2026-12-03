@@ -57,7 +57,7 @@ export const GLASS_BUTTON_CSS = `
   template: GLASS_BUTTON_HTML,
   styles: [GLASS_BUTTON_CSS],
 })
-export class GlassButtonPreview {}
+export class GlassButtonPreview { }
 
 export const GLASS_BUTTON_PRESET: ComponentPreset = {
   id: 'glass-button',
@@ -66,5 +66,40 @@ export const GLASS_BUTTON_PRESET: ComponentPreset = {
   subcategoryIds: ['styled'],
   html: GLASS_BUTTON_HTML,
   css: GLASS_BUTTON_CSS,
-  previewComponent: GlassButtonPreview
+  previewComponent: GlassButtonPreview,
+  previewEnvironments: [
+    {
+      id: 'aurora',
+      name: 'Aurora',
+      background: `
+        radial-gradient(
+          circle at 30% 30%,
+          #a78bfa 0 15%,
+          transparent 16%
+        ),
+        radial-gradient(
+          circle at 70% 70%,
+          #ec4899 0 20%,
+          transparent 21%
+        ),
+        linear-gradient(
+          135deg,
+          #312e81,
+          #9333ea
+        )
+      `
+    },
+    {
+      id: 'sunset',
+      name: 'Sunset',
+      background: `
+        linear-gradient(
+          135deg,
+          #fb923c,
+          #db2777,
+          #4338ca
+        )
+      `
+    }
+  ]
 }

@@ -61,9 +61,7 @@
           <h2>{{ preset.name }}</h2>
           <p>{{ preset.description }}</p>
 
-          <div class="preset-preview">
-            <ng-container *ngComponentOutlet="preset.previewComponent" />
-          </div>
+          <app-component-preview [preset]="preset" />
 
           <app-code-viewer [html]="preset.html" [css]="preset.css" [javascript]="preset.javascript" />
 
