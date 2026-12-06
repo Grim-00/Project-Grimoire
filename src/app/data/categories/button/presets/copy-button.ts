@@ -139,5 +139,13 @@ export const COPY_BUTTON_PRESET: ComponentPreset = {
   html: COPY_BUTTON_HTML,
   css: COPY_BUTTON_CSS,
   javascript: COPY_BUTTON_JS,
-  previewComponent: CopyButtonPreview
+  previewComponent: CopyButtonPreview,
+  previewColors: [
+    { name: 'Background', hex: '#18181B' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Hover', hex: '#3F3F46' },
+    { name: 'Copied', hex: '#166534' },
+    { name: 'Error', hex: '#B91C1C' },
+    { name: 'Focus', hex: '#71717A' }
+  ]
 }

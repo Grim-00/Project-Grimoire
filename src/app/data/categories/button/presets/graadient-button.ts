@@ -55,7 +55,7 @@ export const GRADIENT_BUTTON_CSS = `
   template: GRADIENT_BUTTON_HTML,
   styles: [GRADIENT_BUTTON_CSS],
 })
-export class GradientButtonPreview {}
+export class GradientButtonPreview { }
 
 export const GRADIENT_BUTTON_PRESET: ComponentPreset = {
   id: 'gradient-button',
@@ -64,5 +64,12 @@ export const GRADIENT_BUTTON_PRESET: ComponentPreset = {
   subcategoryIds: ['styled', 'animated'],
   html: GRADIENT_BUTTON_HTML,
   css: GRADIENT_BUTTON_CSS,
-  previewComponent: GradientButtonPreview
+  previewComponent: GradientButtonPreview,
+
+  previewColors: [
+    { name: 'Gradient Start', hex: '#4F46E5' },
+    { name: 'Gradient End', hex: '#BE185D' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Focus', hex: '#6366F1' }
+  ]
 }

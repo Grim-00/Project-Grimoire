@@ -145,5 +145,13 @@ export const CONFIRM_BUTTON_PRESET: ComponentPreset = {
   html: CONFIRM_BUTTON_HTML,
   css: CONFIRM_BUTTON_CSS,
   javascript: CONFIRM_BUTTON_JS,
-  previewComponent: ConfirmButtonPreview
+  previewComponent: ConfirmButtonPreview,
+  previewColors: [
+    { name: 'Background', hex: '#DC2626' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Hover', hex: '#B91C1C' },
+    { name: 'Confirm', hex: '#991B1B' },
+    { name: 'Success', hex: '#166534' },
+    { name: 'Focus', hex: '#DC2626' }
+  ]
 }

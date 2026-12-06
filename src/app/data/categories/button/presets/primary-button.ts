@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ComponentPreset } from '../../../../models/components/component-preset';
 
 export const PRIMARY_BUTTON_HTML = `
 <button class="primary-button">
@@ -28,12 +29,18 @@ export const PRIMARY_BUTTON_CSS = `
 })
 export class PrimaryButtonPreview { }
 
-export const PRIMARY_BUTTON_PRESET = {
+export const PRIMARY_BUTTON_PRESET: ComponentPreset = {
   id: 'primary-button',
   name: 'Primary Button',
   description: 'A simple primary button.',
   subcategoryIds: ['essential'],
   html: PRIMARY_BUTTON_HTML,
   css: PRIMARY_BUTTON_CSS,
-  previewComponent: PrimaryButtonPreview
+  previewComponent: PrimaryButtonPreview,
+
+  previewColors: [
+    { name: 'Background', hex: '#0a0a0a' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Hover', hex: '#333333' }
+  ]
 }

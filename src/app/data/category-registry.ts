@@ -5,5 +5,7 @@ export type CategoryLoader = () => Promise<ComponentCategory>
 export const CATEGORY_LOADERS: Readonly<Partial<Record<string, CategoryLoader>>> = {
     button: () => import('./categories/button/button.category').then(module => module.BUTTON_CATEGORY),
 
-    hero: () => import('./categories/hero/hero.category').then(module => module.HERO_CATEGORY)
+    hero: () => import('./categories/hero/hero.category').then(module => module.HERO_CATEGORY),
+
+    card: () => import('./categories/card/card-category').then(module => module.CARD_CATEGORY),
 }

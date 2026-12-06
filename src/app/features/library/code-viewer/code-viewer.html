@@ -1,5 +1,6 @@
 <div class="code-viewer">
   <div class="code-tabs" aria-label="Code language">
+    
     <button type="button" class="code-tab" [class.active]="activeTab() === 'html'"
       [attr.aria-pressed]="activeTab() === 'html'" (click)="selectTab('html')">
       HTML
@@ -12,21 +13,60 @@
 
     @if (javascript()) {
     <button type="button" class="code-tab" [class.active]="activeTab() === 'javascript'"
-      (click)="selectTab('javascript')">JS</button>
+      [attr.aria-pressed]="activeTab() === 'javascript'" (click)="selectTab('javascript')">
+      JS
+    </button>
+    }
+    @if (activeTab() !== null) {
+    <div class="code-actions">
+      <button type="button" class="copy-button" [class.copied]="copyState() === 'copied'"
+        [class.copy-error]="copyState() === 'error'" (click)="copyCode()" aria-label="Copy source code">
+        @if (copyState() === 'copied') {
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m5 12 4 4L19 6" />
+        </svg>
+        } @else {
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="8" width="12" height="12" rx="2" />
+          <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+        </svg>
+        }
+
+        <span aria-live="polite">
+          @switch (copyState()) {
+          @case ('copied') {
+          Copied!
+          }
+          @case ('error') {
+          Copy failed
+          }
+          @default {
+          Copy
+          }
+          }
+        </span>
+      </button>
+    </div>
     }
   </div>
 
+  @if (isExpanded()) {
   <div class="code-panel">
     @switch (activeTab()) {
     @case ('html') {
     <pre><code class="hljs" [innerHTML]="html() | syntaxHighlight: 'xml'"></code></pre>
     }
+
     @case ('css') {
     <pre><code class="hljs" [innerHTML]="css() | syntaxHighlight: 'css'"></code></pre>
     }
+
     @case ('javascript') {
     <pre><code class="hljs" [innerHTML]="(javascript() ?? '') | syntaxHighlight: 'javascript'"></code></pre>
     }
     }
   </div>
+  }
 </div>

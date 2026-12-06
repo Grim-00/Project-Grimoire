@@ -107,5 +107,16 @@ export const ANIMATED_BORDER_BUTTON_PRESET: ComponentPreset = {
   subcategoryIds: ['styled', 'animated'],
   html: ANIMATED_BORDER_BUTTON_HTML,
   css: ANIMATED_BORDER_BUTTON_CSS,
-  previewComponent: AnimatedBorderButtonPreview
+  previewComponent: AnimatedBorderButtonPreview,
+  defaultPreviewEnvironmentId: 'dark',
+  previewColors: [
+    { name: 'Background', hex: '#18181B' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Border Gradient Start', hex: '#818CF8' },
+    { name: 'Border Gradient Middle', hex: '#22D3EE' },
+    { name: 'Border Gradient End', hex: '#C084FC' },
+    { name: 'Hover', hex: '#27272A' },
+    { name: 'Active', hex: '#3F3F46' },
+    { name: 'Focus', hex: '#818CF8' }
+  ]
 }

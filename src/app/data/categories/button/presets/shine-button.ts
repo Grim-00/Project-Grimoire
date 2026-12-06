@@ -83,5 +83,12 @@ export const SHINE_BUTTON_PRESET: ComponentPreset = {
   subcategoryIds: ['styled', 'animated'],
   html: SHINE_BUTTON_HTML,
   css: SHINE_BUTTON_CSS,
-  previewComponent: ShineButtonPreview
+  previewComponent: ShineButtonPreview,
+  previewColors: [
+    { name: 'Background', hex: '#4F46E5' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Shine', hex: '#FFFFFF66' },
+    { name: 'Active', hex: '#4338CA' },
+    { name: 'Focus', hex: '#6366F1' }
+  ]
 }

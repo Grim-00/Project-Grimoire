@@ -75,5 +75,11 @@ export const SLIDE_FILL_BUTTON_PRESET: ComponentPreset = {
   subcategoryIds: ['animated'],
   html: SLIDE_FILL_BUTTON_HTML,
   css: SLIDE_FILL_BUTTON_CSS,
-  previewComponent: SlideFillButtonPreview
+  previewComponent: SlideFillButtonPreview,
+  previewColors: [
+    { name: 'Text & Border', hex: '#18181B' },
+    { name: 'Hover Fill', hex: '#18181B' },
+    { name: 'Hover Text', hex: '#FFFFFF' },
+    { name: 'Focus', hex: '#71717A' }
+  ]
 }

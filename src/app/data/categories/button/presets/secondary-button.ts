@@ -45,5 +45,12 @@ export const SECONDARY_BUTTON_PRESET = {
     subcategoryIds: ['essential'],
     html: SECONDARY_BUTTON_HTML,
     css: SECONDARY_BUTTON_CSS,
-    previewComponent: SecondaryButtonPreview
+    previewComponent: SecondaryButtonPreview,
+    previewColors: [
+        { name: 'Background', hex: '#E4E4E7' },
+        { name: 'Text', hex: '#18181B' },
+        { name: 'Hover', hex: '#D4D4D8' },
+        { name: 'Active', hex: '#C4C4CA' },
+        { name: 'Focus', hex: '#71717A' }
+    ]
 }

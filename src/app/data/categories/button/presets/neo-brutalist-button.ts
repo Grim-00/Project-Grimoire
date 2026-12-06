@@ -66,5 +66,11 @@ export const NEO_BRUTALIST_BUTTON_PRESET: ComponentPreset = {
   subcategoryIds: ['styled'],
   html: NEO_BRUTALIST_BUTTON_HTML,
   css: NEO_BRUTALIST_BUTTON_CSS,
-  previewComponent: NeoBrutalistButtonPreview
+  previewComponent: NeoBrutalistButtonPreview,
+  previewColors: [
+    { name: 'Background', hex: '#FACC15' },
+    { name: 'Text, Border & Shadow', hex: '#171717' },
+    { name: 'Hover', hex: '#FDE047' },
+    { name: 'Focus', hex: '#171717' }
+  ]
 }

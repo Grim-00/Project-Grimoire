@@ -107,5 +107,14 @@ export const TOGGLE_BUTTON_PRESET: ComponentPreset = {
   html: TOGGLE_BUTTON_HTML,
   css: TOGGLE_BUTTON_CSS,
   javascript: TOGGLE_BUTTON_JS,
-  previewComponent: ToggleButtonPreview
+  previewComponent: ToggleButtonPreview,
+  previewColors: [
+    { name: 'Background', hex: '#E4E4E7' },
+    { name: 'Text', hex: '#18181B' },
+    { name: 'Hover', hex: '#D4D4D8' },
+    { name: 'Active Background', hex: '#18181B' },
+    { name: 'Active Text', hex: '#FFFFFF' },
+    { name: 'Indicator', hex: '#4ADE80' },
+    { name: 'Focus', hex: '#71717A' }
+  ]
 }

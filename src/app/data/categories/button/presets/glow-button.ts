@@ -68,4 +68,13 @@ export const GLOW_BUTTON_PRESET: ComponentPreset = {
   previewComponent: GlowButtonPreview,
 
   defaultPreviewEnvironmentId: 'dark',
+  previewColors: [
+    { name: 'Background', hex: '#17152D' },
+    { name: 'Text', hex: '#E0E7FF' },
+    { name: 'Border & Focus', hex: '#818CF8' },
+    { name: 'Glow', hex: '#6366F166' },
+    { name: 'Hover', hex: '#25224A' },
+    { name: 'Hover Glow', hex: '#6366F1CC' },
+    { name: 'Active', hex: '#312E81' }
+  ]
 }

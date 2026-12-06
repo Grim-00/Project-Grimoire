@@ -241,5 +241,16 @@ export const SPLIT_BUTTON_PRESET: ComponentPreset = {
     css: SPLIT_BUTTON_CSS,
     javascript: SPLIT_BUTTON_JS,
     previewComponent: SplitButtonPreview,
-    previewMinHeight: 280
+    previewMinHeight: 280,
+    previewColors: [
+        { name: 'Button Background', hex: '#18181B' },
+        { name: 'Button Text', hex: '#FFFFFF' },
+        { name: 'Hover', hex: '#3F3F46' },
+        { name: 'Divider', hex: '#FFFFFF33' },
+        { name: 'Menu Background', hex: '#FFFFFF' },
+        { name: 'Menu Border', hex: '#E4E4E7' },
+        { name: 'Menu Text', hex: '#18181B' },
+        { name: 'Menu Hover', hex: '#F4F4F5' },
+        { name: 'Focus', hex: '#71717A' }
+    ]
 }

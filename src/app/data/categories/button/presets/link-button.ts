@@ -1,4 +1,5 @@
 import { Component } from '@angular/core'
+import { ComponentPreset } from '../../../../models/components/component-preset'
 
 export const LINK_BUTTON_HTML = `
 <button type="button" class="link-button">
@@ -40,12 +41,18 @@ export const LINK_BUTTON_CSS = `
 })
 export class LinkButtonPreview { }
 
-export const LINK_BUTTON_PRESET = {
+export const LINK_BUTTON_PRESET: ComponentPreset = {
   id: 'link-button',
   name: 'Link Button',
   description: 'A button styled as a text link.',
   subcategoryIds: ['essential'],
   html: LINK_BUTTON_HTML,
   css: LINK_BUTTON_CSS,
-  previewComponent: LinkButtonPreview
+  previewComponent: LinkButtonPreview,
+  defaultPreviewEnvironmentId: 'light',
+  previewColors: [
+    { name: 'Text', hex: '#18181B' },
+    { name: 'Hover', hex: '#52525B' },
+    { name: 'Active & Focus', hex: '#71717A' }
+  ]
 }

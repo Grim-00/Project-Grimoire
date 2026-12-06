@@ -45,5 +45,12 @@ export const DESTRUCTIVE_BUTTON_PRESET = {
   subcategoryIds: ['essential'],
   html: DESTRUCTIVE_BUTTON_HTML,
   css: DESTRUCTIVE_BUTTON_CSS,
-  previewComponent: DestructiveButtonPreview
+  previewComponent: DestructiveButtonPreview,
+  previewColors: [
+    { name: 'Background', hex: '#DC2626' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Hover', hex: '#B91C1C' },
+    { name: 'Active', hex: '#991B1B' },
+    { name: 'Focus', hex: '#DC2626' }
+  ]
 }

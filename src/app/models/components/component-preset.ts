@@ -1,5 +1,6 @@
 import { Type } from "@angular/core"
-import { PreviewEnvironment } from "./preview-enviroment"
+import { PreviewEnvironment } from "../preview-enviroment"
+import { PreviewColor } from "../preview-color"
 
 export interface ComponentPreset {
     readonly id: string
@@ -18,4 +19,7 @@ export interface ComponentPreset {
     readonly defaultPreviewEnvironmentId?: string
 
     readonly previewMinHeight?: number
+
+    readonly previewColors?: readonly PreviewColor[]
+    readonly previewColorOverrides?: Readonly<Partial<Record<string, readonly PreviewColor[]>>>
 }

@@ -1,1 +1,6 @@
-export type ComponentKind = 'banner' | 'button' | 'header' | 'hero';
+export type ComponentKind = 
+    |'banner' 
+    | 'button' 
+    | 'header' 
+    | 'hero'
+    | 'card'

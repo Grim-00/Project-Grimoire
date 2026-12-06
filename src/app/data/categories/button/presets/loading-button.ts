@@ -147,5 +147,12 @@ export const LOADING_BUTTON_PRESET: ComponentPreset = {
     html: LOADING_BUTTON_HTML,
     css: LOADING_BUTTON_CSS,
     javascript: LOADING_BUTTON_JS,
-    previewComponent: LoadingButtonPreview
+    previewComponent: LoadingButtonPreview,
+    previewColors: [
+        { name: 'Background', hex: '#18181B' },
+        { name: 'Text & Spinner', hex: '#FFFFFF' },
+        { name: 'Hover', hex: '#3F3F46' },
+        { name: 'Spinner Track', hex: '#FFFFFF4D' },
+        { name: 'Focus', hex: '#71717A' }
+    ]
 }

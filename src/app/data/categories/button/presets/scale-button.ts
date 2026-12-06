@@ -65,5 +65,10 @@ export const SCALE_BUTTON_PRESET: ComponentPreset = {
   subcategoryIds: ['animated'],
   html: SCALE_BUTTON_HTML,
   css: SCALE_BUTTON_CSS,
-  previewComponent: ScaleButtonPreview
+  previewComponent: ScaleButtonPreview,
+  previewColors: [
+    { name: 'Background', hex: '#18181B' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Focus', hex: '#71717A' }
+  ]
 }

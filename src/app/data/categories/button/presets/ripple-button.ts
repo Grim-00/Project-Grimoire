@@ -162,6 +162,13 @@ export const RIPPLE_BUTTON_PRESET: ComponentPreset = {
     html: RIPPLE_BUTTON_HTML,
     css: RIPPLE_BUTTON_CSS,
     javascript: RIPPLE_BUTTON_JS,
-    previewComponent: RippleButtonPreview
+    previewComponent: RippleButtonPreview,
+    previewColors: [
+        { name: 'Background', hex: '#2563EB' },
+        { name: 'Text', hex: '#FFFFFF' },
+        { name: 'Hover', hex: '#1D4ED8' },
+        { name: 'Focus', hex: '#2563EB' },
+        { name: 'Ripple', hex: '#FFFFFF66' }
+    ]
 }
 

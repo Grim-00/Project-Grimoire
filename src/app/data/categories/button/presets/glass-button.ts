@@ -1,5 +1,6 @@
 import { Component } from '@angular/core'
 import type { ComponentPreset } from '../../../../models/components/component-preset'
+import { AURORA_ENVIRONMENT, SUNSET_ENVIRONMENT } from '../../../preview-environemnts'
 
 export const GLASS_BUTTON_HTML = `
 <button type="button" class="glass-button">
@@ -67,39 +68,18 @@ export const GLASS_BUTTON_PRESET: ComponentPreset = {
   html: GLASS_BUTTON_HTML,
   css: GLASS_BUTTON_CSS,
   previewComponent: GlassButtonPreview,
+  defaultPreviewEnvironmentId: 'sunset',
   previewEnvironments: [
-    {
-      id: 'aurora',
-      name: 'Aurora',
-      background: `
-        radial-gradient(
-          circle at 30% 30%,
-          #a78bfa 0 15%,
-          transparent 16%
-        ),
-        radial-gradient(
-          circle at 70% 70%,
-          #ec4899 0 20%,
-          transparent 21%
-        ),
-        linear-gradient(
-          135deg,
-          #312e81,
-          #9333ea
-        )
-      `
-    },
-    {
-      id: 'sunset',
-      name: 'Sunset',
-      background: `
-        linear-gradient(
-          135deg,
-          #fb923c,
-          #db2777,
-          #4338ca
-        )
-      `
-    }
+    AURORA_ENVIRONMENT,
+    SUNSET_ENVIRONMENT
+  ],
+  previewColors: [
+    { name: 'Background', hex: '#17152D8C' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Border', hex: '#FFFFFF59' },
+    { name: 'Hover', hex: '#17152DB3' },
+    { name: 'Hover Border', hex: '#FFFFFFB3' },
+    { name: 'Active', hex: '#17152DCC' },
+    { name: 'Focus', hex: '#818CF8' }
   ]
 }

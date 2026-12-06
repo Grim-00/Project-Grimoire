@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map, startWith } from 'rxjs';
 
 @Component({
   selector: 'app-site-header',
@@ -7,4 +9,15 @@ import { RouterLink } from '@angular/router';
   templateUrl: './site-header.html',
   styleUrl: './site-header.scss',
 })
-export class SiteHeaderComponent {}
+export class SiteHeaderComponent {
+  private readonly router = inject(Router);
+
+readonly isLibraryRoute = toSignal(
+  this.router.events.pipe(
+    filter(event => event instanceof NavigationEnd),
+    startWith(null),
+    map(() => this.router.url.startsWith('/library/'))
+  ),
+  { requireSync: true }
+);
+}

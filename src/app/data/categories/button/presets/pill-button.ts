@@ -64,5 +64,11 @@ export const PILL_BUTTON_PRESET: ComponentPreset = {
   subcategoryIds: ['styled'],
   html: PILL_BUTTON_HTML,
   css: PILL_BUTTON_CSS,
-  previewComponent: PillButtonPreview
+  previewComponent: PillButtonPreview,
+  previewColors: [
+    { name: 'Background', hex: '#18181B' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Hover', hex: '#3F3F46' },
+    { name: 'Focus', hex: '#71717A' }
+  ]
 }

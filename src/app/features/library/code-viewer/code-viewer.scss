@@ -8,6 +8,7 @@
   display: flex;
   background: #252526;
   border-bottom: 1px solid #3c3c3c;
+  align-items: center;
 }
 
 .code-tab {
@@ -57,5 +58,77 @@
     font-family: inherit;
     font-size: inherit;
     line-height: inherit;
+  }
+}
+
+.code-actions {
+  display: flex;
+  align-items: center;
+
+  margin-left: auto;
+  padding-right: 8px;
+}
+
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-width: 88px;
+  height: 30px;
+  padding: 0 10px;
+
+  background: #27272a;
+  color: #a1a1aa;
+
+  border: 1px solid #3f3f46;
+  border-radius: 5px;
+
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background: #3f3f46;
+    color: #ffffff;
+    border-color: #52525b;
+  }
+
+  &:active {
+    background: #52525b;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #a1a1aa;
+    outline-offset: 2px;
+  }
+
+  &.copied {
+    background: #14532d33;
+    color: #86efac;
+    border-color: #166534;
+  }
+
+  &.copy-error {
+    color: #fca5a5;
+    border-color: #991b1b;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-button {
+    transition: none;
   }
 }

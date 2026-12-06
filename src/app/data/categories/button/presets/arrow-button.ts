@@ -66,5 +66,11 @@ export const ARROW_BUTTON_PRESET: ComponentPreset = {
   subcategoryIds: ['animated'],
   html: ARROW_BUTTON_HTML,
   css: ARROW_BUTTON_CSS,
-  previewComponent: ArrowButtonPreview
+  previewComponent: ArrowButtonPreview,
+  previewColors: [
+    { name: 'Background', hex: '#18181B' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Active', hex: '#3F3F46' },
+    { name: 'Focus', hex: '#71717A' }
+  ]
 }

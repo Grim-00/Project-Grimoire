@@ -1,8 +1,9 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { ComponentPreset } from '../../../models/components/component-preset';
-import { PreviewEnvironment } from '../../../models/components/preview-enviroment';
+import { PreviewEnvironment } from '../../../models/preview-enviroment';
 import { CHECKERBOARD_ENVIRONMENT, DEFAULT_PREVIEW_ENVIRONMENTS } from '../../../data/preview-environemnts';
 import { NgComponentOutlet } from '@angular/common';
+import { PreviewColor } from '../../../models/preview-color';
 
 @Component({
   imports: [NgComponentOutlet],
@@ -11,6 +12,18 @@ import { NgComponentOutlet } from '@angular/common';
   templateUrl: './component-preview.html',
 })
 export class ComponentPreview {
+  protected readonly copyFeedback = signal('')
+
+  protected async copyColor(hex: string): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(hex)
+
+      this.copyFeedback.set(`${hex} copied!`)
+    } catch {
+      this.copyFeedback.set('Copy failed')
+    }
+  }
+
   readonly preset = input.required<ComponentPreset>()
 
   private readonly selectedEnvironmentId = signal<string | null>(null)
@@ -32,14 +45,26 @@ export class ComponentPreview {
   })
 
   protected readonly minHeight = computed(() =>
-    this.preset().previewMinHeight ?? 140
+    this.preset().previewMinHeight ?? 220
   )
+
+  protected readonly activeColors = computed<readonly PreviewColor[]>(() => {
+    const preset = this.preset()
+    const environmentId = this.activeEnvironment().id
+
+    return preset.previewColorOverrides?.[environmentId]
+      ?? preset.previewColors
+      ?? []
+  })
 
   protected selectEnvironment(id: string) {
     this.selectedEnvironmentId.set(id)
+    this.copyFeedback.set('')
   }
 
   protected resetEnvironment(): void {
     this.selectedEnvironmentId.set(null)
+    this.copyFeedback.set('')
+
   }
 }

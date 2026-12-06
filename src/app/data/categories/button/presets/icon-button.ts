@@ -124,5 +124,14 @@ export const ICON_BUTTON_PRESET: ComponentPreset = {
   html: ICON_BUTTON_HTML,
   css: ICON_BUTTON_CSS,
   javascript: ICON_BUTTON_JS,
-  previewComponent: IconButtonPreview
+  previewComponent: IconButtonPreview,
+  previewColors: [
+    { name: 'Background', hex: '#FFFFFF' },
+    { name: 'Icon', hex: '#71717A' },
+    { name: 'Border', hex: '#D4D4D8' },
+    { name: 'Hover Icon & Focus', hex: '#DB2777' },
+    { name: 'Hover Background', hex: '#FDF2F8' },
+    { name: 'Selected Background', hex: '#FCE7F3' },
+    { name: 'Selected Border', hex: '#F9A8D4' }
+  ]
 }

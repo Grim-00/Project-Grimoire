@@ -63,5 +63,12 @@ export const THREE_D_BUTTON_PRESET: ComponentPreset = {
   subcategoryIds: ['styled', 'animated'],
   html: THREE_D_BUTTON_HTML,
   css: THREE_D_BUTTON_CSS,
-  previewComponent: ThreeDButtonPreview
+  previewComponent: ThreeDButtonPreview,
+  previewColors: [
+    { name: 'Background', hex: '#2563EB' },
+    { name: 'Text', hex: '#FFFFFF' },
+    { name: 'Shadow', hex: '#1E40AF' },
+    { name: 'Hover', hex: '#1D4ED8' },
+    { name: 'Focus', hex: '#2563EB' }
+  ]
 }

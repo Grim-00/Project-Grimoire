@@ -3,56 +3,75 @@
     <span class="preview-label">Preview</span>
 
     <div class="preview-controls">
-      <select
-        #environmentSelect
-        class="environment-select"
-        aria-label="Preview environment"
-        (change)="selectEnvironment(environmentSelect.value)"
-      >
-        @for (environment of environments(); track environment.id) {
-          <option
-            [value]="environment.id"
-            [selected]="environment.id === activeEnvironment().id"
-          >
+      <div class="environment-select-wrapper">
+
+        <svg class="environment-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 2 10 5-10 5L2 7l10-5Z" />
+          <path d="m2 12 10 5 10-5" />
+          <path d="m2 17 10 5 10-5" />
+        </svg>
+
+        <select #environmentSelect class="environment-select" aria-label="Preview environment"
+          (change)="selectEnvironment(environmentSelect.value)">
+          @for (environment of environments(); track environment.id) {
+          <option [value]="environment.id" [selected]="environment.id === activeEnvironment().id">
             {{ environment.name }}
           </option>
-        }
-      </select>
+          }
+        </select>
 
-      <button
-        type="button"
-        class="reset-button"
-        aria-label="Reset preview environment"
-        title="Reset preview environment"
-        [disabled]="activeEnvironment().id === defaultEnvironment().id"
-        (click)="resetEnvironment()"
-      >
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M3 12a9 9 0 1 1 9 9" />
-          <path d="M3 12V5" />
-          <path d="M3 12h7" />
+        <svg class="environment-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+
+      </div>
+
+      <button type="button" class="reset-button" aria-label="Reset preview environment"
+        title="Reset preview environment" [disabled]="activeEnvironment().id === defaultEnvironment().id"
+        (click)="resetEnvironment()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          <path d="M1 4v6h6" />
         </svg>
       </button>
     </div>
   </div>
 
-  <div
-    class="preview-stage"
-    [style.background]="activeEnvironment().background"
-    [style.min-height.px]="minHeight()"
-  >
-    <ng-container
-      *ngComponentOutlet="preset().previewComponent"
-    />
+  <div class="preview-stage" [class.has-palette]="activeColors().length > 0"
+    [attr.data-preview-environment]="activeEnvironment().id" [style.background]="activeEnvironment().background"
+    [style.min-height.px]="minHeight()">
+    <ng-container *ngComponentOutlet="preset().previewComponent" />
+
+    @if (activeColors().length > 0) {
+    <div class="preview-palette">
+
+      <svg class="palette-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="13.5" cy="6.5" r=".5" />
+        <circle cx="17.5" cy="10.5" r=".5" />
+        <circle cx="8.5" cy="7.5" r=".5" />
+        <circle cx="6.5" cy="12.5" r=".5" />
+
+        <path d="M12 2a10 10 0 1 0 0 20h1.5a1.5 1.5
+          0 0 0 0-3 1.5 1.5 0 0 1 0-3H16a6
+          6 0 0 0 6-6c0-4.4-4.5-8-10-8Z" />
+      </svg>
+
+      @for (color of activeColors(); track color.name) {
+      <button type="button" class="palette-color" [title]="color.name + ' · ' + color.hex + ' · Click to copy'"
+        [attr.aria-label]="'Copy ' + color.name + ': ' + color.hex" (click)="copyColor(color.hex)">
+        <span class="color-swatch" [style.background-color]="color.hex"></span>
+      </button>
+      }
+
+      <span class="palette-feedback" aria-live="polite">
+        {{ copyFeedback() }}
+      </span>
+
+    </div>
+    }
   </div>
 </div>
