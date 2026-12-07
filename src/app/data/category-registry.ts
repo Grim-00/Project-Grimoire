@@ -8,4 +8,6 @@ export const CATEGORY_LOADERS: Readonly<Partial<Record<string, CategoryLoader>>>
     hero: () => import('./categories/hero/hero.category').then(module => module.HERO_CATEGORY),
 
     card: () => import('./categories/card/card-category').then(module => module.CARD_CATEGORY),
+
+    input: () => import('./categories/input/input.category').then(module => module.INPUT_CATEGORY),
 }

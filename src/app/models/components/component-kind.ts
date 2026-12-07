@@ -4,3 +4,4 @@ export type ComponentKind =
     | 'header' 
     | 'hero'
     | 'card'
+    | 'input'

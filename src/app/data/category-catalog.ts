@@ -24,8 +24,17 @@ export const CARD_CATEGORY_SUMMARY: ComponentCategorySummary = {
   url: '/library/card'
 }
 
+export const INPUT_CATEGORY_SUMMARY: ComponentCategorySummary = {
+  id: 'input',
+  name: 'Input',
+  description: 'Interactive fields for entering and managing user data.',
+  kind: 'input',
+  url: '/library/input'
+}
+
 export const COMPONENT_CATEGORIES: readonly ComponentCategorySummary[] = [
   BUTTON_CATEGORY_SUMMARY,
   HERO_CATEGORY_SUMMARY,
-  CARD_CATEGORY_SUMMARY
+  CARD_CATEGORY_SUMMARY,
+  INPUT_CATEGORY_SUMMARY
 ]
