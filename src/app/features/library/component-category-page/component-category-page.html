@@ -56,7 +56,7 @@
 
       <section class="presets-grid">
         @for (preset of filteredPresets(); track preset.id) {
-        <article class="preset-card">
+        <article class="preset-card" [class.preset-card--wide]="preset.previewLayout === 'wide'">
 
           <h2>{{ preset.name }}</h2>
           <p>{{ preset.description }}</p>

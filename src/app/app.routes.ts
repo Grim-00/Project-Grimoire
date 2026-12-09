@@ -1,11 +1,10 @@
 import { Routes } from '@angular/router'
+import { HomePageComponent } from './features/home/home-page/home-page'
 
 export const routes: Routes = [
   {
     path: '',
-    title: 'Grimoire — A living component library',
-    loadComponent: () =>
-      import('./features/home/home-page/home-page').then((module) => module.HomePageComponent),
+    component: HomePageComponent
   },
   {
     path: 'library',

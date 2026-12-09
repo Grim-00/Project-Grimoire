@@ -22,4 +22,6 @@ export interface ComponentPreset {
 
     readonly previewColors?: readonly PreviewColor[]
     readonly previewColorOverrides?: Readonly<Partial<Record<string, readonly PreviewColor[]>>>
+    
+    readonly previewLayout?: 'default' | 'wide'
 }

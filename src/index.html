@@ -2,14 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Grimoire — A living component library</title>
+    <title>Project Grimoire</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
       content="Grimoire is an interactive component library for developers."
     />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link id="favicon" rel="icon" type="image/png" sizes="32x32" href="icons/pg-icon-black.png" />
+    <script>
+      const coloreScheme = window.matchMedia('(prefers-color-scheme: dark)')
+
+      const favicon = document.getElementById('favicon')
+      function updateFavicon() {
+        favicon.href = coloreScheme.matches
+          ? 'icons/pg-icon-tr-white.png'
+          : 'icons/pg-icon-tr-black.png'
+      }
+
+      updateFavicon()
+      coloreScheme.addEventListener('change', updateFavicon)
+    </script>
   </head>
   <body>
     <app-root></app-root>

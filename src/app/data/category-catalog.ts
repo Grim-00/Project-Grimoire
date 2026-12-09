@@ -11,7 +11,7 @@ export const BUTTON_CATEGORY_SUMMARY: ComponentCategorySummary = {
 export const HERO_CATEGORY_SUMMARY: ComponentCategorySummary = {
   id: 'hero',
   name: 'Hero',
-  description: 'Hero sections for landing pages.',
+  description: 'Responsive hero sections for landing pages, products and websites.',
   kind: 'hero',
   url: '/library/hero'
 }
@@ -32,9 +32,18 @@ export const INPUT_CATEGORY_SUMMARY: ComponentCategorySummary = {
   url: '/library/input'
 }
 
+export const HEADER_CATEGORY_SUMMARY: ComponentCategorySummary = {
+  id: 'header',
+  name: 'Header',
+  description: 'Responsive headers and navigation components for websites and applications.',
+  kind: 'header',
+  url: '/library/header'
+}
+
 export const COMPONENT_CATEGORIES: readonly ComponentCategorySummary[] = [
   BUTTON_CATEGORY_SUMMARY,
   HERO_CATEGORY_SUMMARY,
   CARD_CATEGORY_SUMMARY,
-  INPUT_CATEGORY_SUMMARY
+  INPUT_CATEGORY_SUMMARY,
+  HEADER_CATEGORY_SUMMARY,
 ]

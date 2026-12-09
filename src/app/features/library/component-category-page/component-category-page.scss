@@ -175,6 +175,10 @@ $category-sidebar-width: 17rem;
     background: var(--color-background);
     box-shadow: 0.4rem 0.4rem 0 var(--color-shadow);
 
+    &--wide {
+      grid-column: 1 / -1;
+    }
+
     >h2 {
       position: relative;
       margin: 0;
