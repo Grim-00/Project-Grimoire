@@ -40,10 +40,37 @@ export const HEADER_CATEGORY_SUMMARY: ComponentCategorySummary = {
   url: '/library/header'
 }
 
+export const BANNER_CATEGORY_SUMMARY: ComponentCategorySummary = {
+  id: 'banner',
+  name: 'Banner',
+  description: 'Informational, promotional and interactive banners for websites and applications.',
+  kind: 'banner',
+  url: '/library/banner'
+}
+
+export const SELECT_CATEGORY_SUMMARY: ComponentCategorySummary = {
+  id: 'select',
+  name: 'Select',
+  description: 'Native and customizable selection components for forms and applications.',
+  kind: 'select',
+  url: '/library/select'
+}
+
+export const LOADER_CATEGORY_SUMMARY: ComponentCategorySummary = {
+  id: 'loader',
+  name: 'Loader',
+  description: 'Animated loading indicators, progress bars and skeleton placeholders.',
+  kind: 'loader',
+  url: '/library/loader'
+}
+
 export const COMPONENT_CATEGORIES: readonly ComponentCategorySummary[] = [
   BUTTON_CATEGORY_SUMMARY,
   HERO_CATEGORY_SUMMARY,
   CARD_CATEGORY_SUMMARY,
   INPUT_CATEGORY_SUMMARY,
   HEADER_CATEGORY_SUMMARY,
+  BANNER_CATEGORY_SUMMARY,
+  SELECT_CATEGORY_SUMMARY,
+  LOADER_CATEGORY_SUMMARY,
 ]

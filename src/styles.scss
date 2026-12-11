@@ -1,27 +1,69 @@
 @import 'highlight.js/styles/vs2015.css';
 
+// ======================================================
+// Design Tokens
+// ======================================================
+
 :root {
   color-scheme: light;
+
+  // Base colors
   --color-background: #ffffff;
   --color-ink: #0a0a0a;
   --color-ink-muted: #505050;
+
+  // Terminal colors
   --color-terminal: #0a0a0a;
   --color-terminal-raised: #151515;
   --color-terminal-text: #ffffff;
   --color-programming-background: #1f1f1f;
+
+  // Borders & shadows
   --color-line: #0a0a0a;
   --color-line-subtle: #c9c9c9;
   --color-shadow: #8a8a8a;
-  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  // Typography
+  --font-mono:
+    ui-monospace,
+    'SFMono-Regular',
+    Consolas,
+    'Liberation Mono',
+    monospace;
+
   --font-body: Arial, Helvetica, sans-serif;
+
+  // Layout
+  --layout-max-width: 74rem;
+  --layout-gutter: clamp(1rem, 3vw, 1.5rem);
+
+  // Border radius
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  // Transitions
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+
+  // Accessibility
+  --color-focus: var(--color-ink);
+
   background: var(--color-background);
   color: var(--color-ink);
+
   font-family: var(--font-body);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
 
-* {
+// ======================================================
+// Global Reset
+// ======================================================
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -30,44 +72,87 @@ html {
 }
 
 body {
-  min-width: 20rem;
   min-height: 100dvh;
+  min-width: 0;
+
   margin: 0;
+
   background: var(--color-background);
 }
 
+// ======================================================
+// Container Utilities
+// ======================================================
+
 .container {
-  --container-max-width: 74rem;
-  --container-gutter: clamp(1rem, 3vw, 1.5rem);
+  --container-max-width: var(--layout-max-width);
+  --container-gutter: var(--layout-gutter);
 
   display: flex;
   flex-direction: column;
+
   width: min(
     var(--container-max-width),
-    calc(100% - var(--container-gutter) - var(--container-gutter))
+    calc(
+      100% -
+      var(--container-gutter) -
+      var(--container-gutter)
+    )
   );
+
+  min-width: 0;
+
   margin-inline: auto;
+
+  &--narrow {
+    --container-max-width: 48rem;
+  }
+
+  &--wide {
+    --container-max-width: 90rem;
+  }
+
+  &--fluid {
+    --container-max-width: 100%;
+  }
 }
 
-.container--narrow {
-  --container-max-width: 48rem;
-}
-
-.container--wide {
-  --container-max-width: 90rem;
-}
-
-.container--fluid {
-  --container-max-width: 100%;
-}
+// ======================================================
+// Section Utilities
+// ======================================================
 
 .section {
   padding-block: clamp(3.5rem, 8vw, 7rem);
+
+  &--compact {
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
 }
 
-.section--compact {
-  padding-block: clamp(2rem, 5vw, 4rem);
+// ======================================================
+// Accessibility Utilities
+// ======================================================
+
+.sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+
+  border: 0;
+
+  white-space: nowrap;
 }
+
+// ======================================================
+// Interaction
+// ======================================================
 
 button,
 a {
@@ -75,7 +160,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-ink);
+  outline: 3px solid var(--color-focus);
   outline-offset: 4px;
 }
 
@@ -84,49 +169,16 @@ a {
   color: var(--color-background);
 }
 
-/* Sidebar base styles */
-.sidebar {
-  width: 260px;
-  min-height: 100vh;
-  transition: all 0.3s ease;
-  z-index: 1000;
-
-  /* Sidebar links */
-  .nav-link {
-    color: rgba(255, 255, 255, 0.75);
-    border-radius: 0.375rem;
-    padding: 0.65rem 1rem;
-    margin-bottom: 0.25rem;
-    transition:
-      background-color 0.2s,
-      color 0.2s;
-
-    &:hover,
-    &.active {
-      color: #ffffff;
-      background-color: rgba(255, 255, 255, 0.1);
-    }
-  }
-
-  /* Collapsed state (Desktop) */
-  &.collapsed {
-    margin-left: -260px;
-  }
-}
-
-/* Mobile responsiveness */
-@media (max-width: 768px) {
-  .sidebar {
-    position: fixed;
-    margin-left: -260px;
-
-    &.show {
-      margin-left: 0;
-    }
-  }
-}
+// ======================================================
+// Reduced Motion
+// ======================================================
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-normal: 0ms;
+  }
+
   html {
     scroll-behavior: auto;
   }

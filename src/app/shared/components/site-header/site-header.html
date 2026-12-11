@@ -1,16 +1,60 @@
 <header class="site-header" [class.library-active]="isLibraryRoute()">
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="site-header__inner">
-    <a class="brand" routerLink="/" aria-label="Grimoire home">
-      <span class="brand__mark" aria-hidden="true">G</span>
-      <span>Grimoire</span>
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <div class="site-header__inner" (keydown.escape)="onMenuEscape($event, menuToggle)">
+
+    <!-- Brand -->
+
+    <a class="brand" routerLink="/" aria-label="Grimoire home" (click)="closeMobileMenu()">
+      <img class="brand__mark" [src]="
+          isLibraryRoute()
+            ? '/icons/pg-icon-tr-white.png'
+            : '/icons/pg-icon-tr-black.png'
+        " alt="" aria-hidden="true" width="32" height="32" />
+
+      <div class="brand__title">
+        <span>Project</span>
+        <span class="brand__title-text">Grimoire</span>
+      </div>
     </a>
 
-    <nav aria-label="Primary navigation">
-      <a routerLink="/">Home</a>
-      <a routerLink="/library">Library</a>
+    <!-- Mobile menu toggle -->
+
+    <button #menuToggle type="button" class="menu-toggle" aria-controls="primary-navigation"
+      [attr.aria-expanded]="mobileMenuOpen()" [attr.aria-label]="
+        mobileMenuOpen()
+          ? 'Close navigation'
+          : 'Open navigation'
+      " (click)="toggleMobileMenu()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        @if (mobileMenuOpen()) {
+        <path d="m6 6 12 12M18 6 6 18" />
+        } @else {
+        <path d="M4 6h16M4 12h16M4 18h16" />
+        }
+      </svg>
+    </button>
+
+    <!-- Primary navigation -->
+
+    <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation" [class.is-open]="mobileMenuOpen()">
+      <a routerLink="/" (click)="closeMobileMenu()">
+        Home
+      </a>
+
+      <a routerLink="/library" (click)="closeMobileMenu()">
+        Library
+      </a>
     </nav>
 
-    <a class="header-action" routerLink="/library">Start exploring</a>
+    <!-- Desktop action -->
+
+    <a class="header-action" routerLink="/library">
+      Start exploring
+    </a>
+
   </div>
 </header>

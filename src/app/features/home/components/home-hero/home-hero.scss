@@ -2,151 +2,276 @@
   display: block;
 }
 
+// ======================================================
+// Hero Layout
+// ======================================================
+
 .hero {
   width: min(100% - 3rem, 74rem);
-  margin: 0 auto;
-  padding: clamp(4rem, 9vw, 7.5rem) 0;
+
+  margin-inline: auto;
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+
   background-image:
     linear-gradient(#0000000d 1px, transparent 1px),
     linear-gradient(90deg, #0000000d 1px, transparent 1px);
+
   background-size: 1.5rem 1.5rem;
 }
 
+// ======================================================
+// Terminal
+// ======================================================
+
 .terminal {
+  min-width: 0;
+
   overflow: hidden;
-  border: 1px solid var(--color-terminal);
+
   background: var(--color-terminal);
-  box-shadow: 0.9rem 0.9rem 0 color-mix(in srgb, var(--color-shadow) 40%, transparent);
-  animation: terminal-boot 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  border: 1px solid var(--color-terminal);
   border-radius: 12px;
-}
 
-.terminal__bar {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-height: 2.9rem;
-  padding: 0 1rem;
-  border-bottom: 1px solid #454545;
-  color: #c4c4c4;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-}
+  box-shadow:
+    0.9rem 0.9rem 0
+    color-mix(in srgb, var(--color-shadow) 40%, transparent);
 
-.terminal__dots {
-  color: var(--color-terminal-text);
-  font-size: 1rem;
-  letter-spacing: 0.15rem;
-}
+  animation: terminal-boot 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
-.terminal__content {
-  padding: clamp(2rem, 5vw, 4.75rem);
-  color: var(--color-terminal-text);
-  font-family: var(--font-mono);
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    min-width: 0;
+    min-height: 2.9rem;
+    padding: 0.5rem 1rem;
+
+    color: #c4c4c4;
+
+    border-bottom: 1px solid #454545;
+
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+
+    > span:last-child {
+      min-width: 0;
+
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__dots {
+    flex-shrink: 0;
+
+    color: var(--color-terminal-text);
+
+    font-size: 1rem;
+    letter-spacing: 0.15rem;
+    white-space: nowrap;
+  }
+
+  &__content {
+    min-width: 0;
+    padding: clamp(1.25rem, 5vw, 4.75rem);
+
+    color: var(--color-terminal-text);
+
+    font-family: var(--font-mono);
+  }
+
+  &__status {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+
+    margin-top: clamp(2.5rem, 7vw, 5.5rem);
+    padding-top: 1rem;
+
+    border-top: 1px solid #454545;
+  }
 }
 
 .terminal-command,
 .terminal__status {
-  margin: 0;
   color: #c4c4c4;
+
   font-size: 0.75rem;
   line-height: 1.5;
 }
 
-.terminal-command span {
-  color: var(--color-terminal-text);
+.terminal-command {
+  margin: 0;
+
+  overflow-wrap: anywhere;
+
+  span {
+    color: var(--color-terminal-text);
+  }
 }
+
+.terminal__status {
+  margin-bottom: 0;
+}
+
+// ======================================================
+// Hero Title
+// ======================================================
 
 h1 {
   margin: 1.25rem 0 1.5rem;
+
   font-size: clamp(2.5rem, 7vw, 6.25rem);
   font-weight: 500;
   letter-spacing: -0.08em;
-  line-height: 0.95;
+  line-height: 1.05;
 }
 
-.title__typed {
-  display: inline-block;
-  width: 0;
-  overflow: hidden;
-  vertical-align: bottom;
-  white-space: nowrap;
-  animation: type-grimoire 900ms steps(8, end) 450ms forwards;
+.title {
+  &__word {
+    --cursor-width: 0.8ch;
+    --typing-duration: 900ms;
+    --typing-delay: 450ms;
+
+    position: relative;
+
+    display: inline-block;
+
+    padding-right: var(--cursor-width);
+
+    white-space: nowrap;
+  }
+
+  &__typed {
+    display: inline-block;
+
+    clip-path: inset(0 100% 0 0);
+
+    animation:
+      type-grimoire
+      var(--typing-duration)
+      steps(8, end)
+      var(--typing-delay)
+      both;
+  }
+
+  &__cursor {
+    position: absolute;
+    bottom: 0.06em;
+    left: 0;
+
+    width: var(--cursor-width);
+    height: 0.13em;
+
+    background: var(--color-terminal-text);
+
+    animation:
+      cursor-move
+      var(--typing-duration)
+      steps(8, end)
+      var(--typing-delay)
+      forwards,
+
+      cursor-blink
+      900ms
+      steps(1, end)
+      calc(var(--typing-duration) + var(--typing-delay))
+      5;
+  }
 }
 
-.title__cursor {
-  display: inline-block;
-  width: 3.5rem;
-  height: 0.15em;
-  margin-left: 0.05em;
-  background: var(--color-terminal-text);
-  animation: cursor-blink 900ms steps(1, end) infinite;
-}
+// ======================================================
+// Hero Description
+// ======================================================
 
 .hero__description {
   max-width: 38rem;
   margin: 0;
+
   color: #d0d0d0;
+
   font-size: clamp(0.9rem, 1.5vw, 1rem);
   line-height: 1.7;
 }
+
+// ======================================================
+// Hero Actions
+// ======================================================
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+
   margin-top: 2.25rem;
 }
 
 .button {
+  box-sizing: border-box;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
+  min-width: 0;
   min-height: 3rem;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--color-terminal-text);
+
   color: var(--color-terminal-text);
+
+  border: 1px solid var(--color-terminal-text);
+
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+
+  text-align: center;
   text-decoration: none;
+
   transition:
     background-color 160ms ease,
     color 160ms ease,
     transform 160ms ease;
+
+  &:hover {
+    transform: translateY(-0.2rem);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-terminal-text);
+    outline-offset: 4px;
+  }
+
+  &--primary {
+    background: var(--color-terminal-text);
+    color: var(--color-terminal);
+
+    &:hover {
+      background: #dedede;
+    }
+  }
+
+  &--quiet {
+    &:hover {
+      background: var(--color-terminal-raised);
+    }
+
+    span {
+      margin-left: 0.5rem;
+
+      font-size: 1rem;
+    }
+  }
 }
 
-.button:hover {
-  transform: translateY(-0.2rem);
-}
-
-.button--primary {
-  background: var(--color-terminal-text);
-  color: var(--color-terminal);
-}
-
-.button--primary:hover {
-  background: #dedede;
-}
-
-.button--quiet:hover {
-  background: var(--color-terminal-raised);
-}
-
-.button--quiet span {
-  margin-left: 0.5rem;
-  font-size: 1rem;
-}
-
-.terminal__status {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: clamp(3rem, 7vw, 5.5rem);
-  padding-top: 1rem;
-  border-top: 1px solid #454545;
-}
+// ======================================================
+// Animations
+// ======================================================
 
 @keyframes terminal-boot {
   from {
@@ -161,8 +286,22 @@ h1 {
 }
 
 @keyframes type-grimoire {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
   to {
-    width: 8ch;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes cursor-move {
+  from {
+    left: 0;
+  }
+
+  to {
+    left: calc(100% - var(--cursor-width));
   }
 }
 
@@ -172,20 +311,75 @@ h1 {
   }
 }
 
-@media (max-width: 42rem) {
+// ======================================================
+// Responsive — Tablet
+// ======================================================
+
+@media (max-width: 48rem) {
   .hero {
     width: min(100% - 2rem, 38rem);
-    padding: 3.5rem 0;
+    padding-block: 4rem;
+  }
+
+  .terminal {
+    box-shadow:
+      0.5rem 0.5rem 0
+      color-mix(in srgb, var(--color-shadow) 40%, transparent);
   }
 
   h1 {
-    font-size: clamp(2.1rem, 11vw, 3.75rem);
+    font-size: clamp(2rem, 7.5vw, 3.75rem);
+  }
+}
+
+// ======================================================
+// Responsive — Mobile
+// ======================================================
+
+@media (max-width: 30rem) {
+  .hero {
+    padding-block: 2.5rem;
   }
 
-  .hero__actions,
-  .terminal__status {
-    align-items: flex-start;
+  .terminal {
+    &__bar {
+      gap: 0.75rem;
+
+      padding-inline: 0.75rem;
+
+      font-size: 0.625rem;
+    }
+
+    &__dots {
+      font-size: 0.75rem;
+      letter-spacing: 0.1rem;
+    }
+
+    &__content {
+      padding: 1.25rem;
+    }
+
+    &__status {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+
+      margin-top: 2.5rem;
+    }
+  }
+
+  h1 {
+    margin: 1.5rem 0;
+
+    font-size: clamp(1.65rem, 8.5vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .hero__actions {
     flex-direction: column;
+    align-items: stretch;
+
+    margin-top: 1.75rem;
   }
 
   .button {
@@ -193,16 +387,40 @@ h1 {
   }
 }
 
+// ======================================================
+// Touch Devices
+// ======================================================
+
+@media (hover: none) {
+  .button:hover {
+    transform: none;
+  }
+}
+
+// ======================================================
+// Reduced Motion
+// ======================================================
+
 @media (prefers-reduced-motion: reduce) {
   .terminal,
   .title__typed,
-  .title__cursor,
-  .button {
-    transition: none;
+  .title__cursor {
     animation: none;
   }
 
   .title__typed {
-    width: auto;
+    clip-path: none;
+  }
+
+  .title__cursor {
+    left: calc(100% - var(--cursor-width));
+  }
+
+  .button {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 }

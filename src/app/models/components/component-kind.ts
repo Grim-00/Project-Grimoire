@@ -5,3 +5,5 @@ export type ComponentKind =
     | 'hero'
     | 'card'
     | 'input'
+    | 'select'
+    | 'loader'

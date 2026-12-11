@@ -6,7 +6,10 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "generate:search": "node scripts/generate-search-index.mjs",
+    "prestart": "npm run generate:search",
+    "prebuild": "npm run generate:search"
   },
   "private": true,
   "packageManager": "npm@12.2.1",

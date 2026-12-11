@@ -1,11 +1,63 @@
 <div class="category-layout">
   <aside class="sidebar">
-    <nav class="sidebar__content">
+    <div class="sidebar-search">
+      <label for="preset-search" class="sidebar-search__label">Search library</label>
+      <div class="sidebar-search__field">
+        <svg class="sidebar-search__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m16 16 4 4" />
+        </svg>
+        <input #searchInput id="preset-search" type="search" placeholder="Search presets..." autocomplete="off"
+          [value]="searchQuery()" (input)="searchQuery.set(searchInput.value)" (keydown.escape)="clearSearch()" />
+
+        @if (searchQuery()) {
+        <button type="button" class="sidebar-search__clear" aria-label="Clear search"
+          (click)="clearSearch(); searchInput.focus()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+        }
+      </div>
+    </div>
+    <nav class="sidebar__content" aria-label="Component library">
+      @if (isSearching()) {
+      <p class="sidebar-section-label" role="status">
+        {{ searchResults().length }} results
+      </p>
+      @for (
+      result of searchResults();
+      track result.categoryId + '/' + result.id
+      ) {
+      <a class="search-result" [routerLink]="['/library', result.categoryId]" [fragment]="result.id" (click)="onSearchResultClick(result, $event)">
+        <span class="search-result__name">
+          {{ result.name }}
+        </span>
+        <span class="search-result__category">
+          {{ result.categoryId }}
+        </span>
+      </a>
+      } @empty {
+      <div class="search-empty">
+        <p>No presets found.</p>
+        <span>
+          Try searching for a different component.
+        </span>
+      </div>
+      }
+      } @else {
+      <p class="sidebar-section-label">
+        Components
+      </p>
       @for (category of categories; track category.id) {
+
       <a class="nav-link" [routerLink]="category.url" routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }">
         {{ category.name }}
       </a>
+      }
       }
     </nav>
   </aside>
@@ -34,7 +86,7 @@
       @if (currentCategory.subcategories?.length) {
       <nav class="subcategory-filters" aria-label="Filter presets">
         <button type="button" class="subcategory-filter" [class.active]="selectedSubcategory() === 'all'"
-          [attr.aria-pressed]="selectedSubcategory() === 'all'" (click)="selectSubcategory('all')">
+          [attr.aria-pressed]="selectedSubcategory() === 'all'" (click)="selectSubcategory('all'); scrollToTop()">
           All
         </button>
 
@@ -43,7 +95,7 @@
         track subcategory.id
         ) {
         <button type="button" class="subcategory-filter" [class.active]="selectedSubcategory() === subcategory.id"
-          [attr.aria-pressed]="selectedSubcategory() === subcategory.id" (click)="selectSubcategory(subcategory.id)">
+          [attr.aria-pressed]="selectedSubcategory() === subcategory.id" (click)="selectSubcategory(subcategory.id); scrollToTop()">
           {{ subcategory.name }}
         </button>
         }
@@ -56,8 +108,12 @@
 
       <section class="presets-grid">
         @for (preset of filteredPresets(); track preset.id) {
-        <article class="preset-card" [class.preset-card--wide]="preset.previewLayout === 'wide'">
+        <article class="preset-card" 
+        [id]="preset.id"
+        tabindex="-1"
+        [class.preset-card--wide]="preset.previewLayout === 'wide'">
 
+          <span class="preset-card__dots">● ● ●</span>
           <h2>{{ preset.name }}</h2>
           <p>{{ preset.description }}</p>
 
