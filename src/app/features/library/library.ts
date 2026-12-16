@@ -3,18 +3,12 @@ import { SearchBar } from '../../shared/components/search-bar/search-bar';
 import { ComponentKind } from '../../models/components/component-kind';
 import { RouterLink } from '@angular/router';
 import { COMPONENT_CATEGORIES } from '../../data/category-catalog';
+import { TerminalPanel } from '../../shared/components/terminal-panel/terminal-panel';
 
-interface ComponentPreset {
-  readonly category: string;
-  readonly description: string;
-  readonly framework: string;
-  readonly id: string;
-  readonly kind: ComponentKind;
-  readonly name: string;
-}
+
 
 @Component({
-  imports: [SearchBar, RouterLink],
+  imports: [SearchBar, RouterLink, TerminalPanel],
   selector: 'app-library',
   styleUrl: './library.scss',
   templateUrl: './library.html',

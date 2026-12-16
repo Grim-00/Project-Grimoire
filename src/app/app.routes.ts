@@ -12,6 +12,10 @@ export const routes: Routes = [
       import('./features/library/library.routes').then((module) => module.libraryRoutes),
   },
   {
+    path: 'changelog',
+    loadComponent: () => import('./features/changelog/changelog-page/changelog-page').then(module => module.ChangelogPage)
+  },
+  {
     path: '**',
     redirectTo: '',
   },

@@ -1,0 +1,38 @@
+<div class="terminal">
+    <!-- Terminal bar -->
+
+    <div class="terminal__bar" aria-hidden="true">
+        <span class="terminal__dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+
+        <span class="terminal__path">
+            {{terminalLabel()}}
+        </span>
+    </div>
+
+    <!-- Terminal content -->
+
+    <div class="terminal__content">
+        <div class="terminal__heading">
+            <p class="terminal__eyebrow">
+                <ng-content select="[terminal-eyebrow]" />
+            </p>
+
+            <h1 class="terminal__title" [id]="headingId()">
+                <ng-content select="[terminal-title]" />
+            </h1>
+
+            <p class="terminal__description">
+                <ng-content select="[terminal-description]" />
+            </p>
+        </div>
+
+        <div class="terminal__body">
+            <ng-content select="[terminal-body]" />
+        </div>
+
+    </div>
+</div>

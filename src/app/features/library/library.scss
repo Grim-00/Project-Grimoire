@@ -1,82 +1,54 @@
+@use 'breakpoints' as bp;
+
+// ======================================================
+// Library Banner
+// ======================================================
+
 .library-banner {
-  width: min(100% - 2rem, 38rem);
-  margin: 0 auto;
-  overflow: hidden;
-  border: 1px solid var(--color-terminal);
-  border-radius: 12px;
-  background: var(--color-terminal);
-  color: var(--color-terminal-text);
-  box-shadow: 0.9rem 0.9rem 0 color-mix(in srgb, var(--color-shadow) 40%, transparent);
-  animation: terminal-boot 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-
-  &::before {
-    display: block;
-    height: 2.9rem;
-    border-bottom: 1px solid #454545;
-    background-image:
-      radial-gradient(circle at 1.15rem 50%, var(--color-terminal-text) 0 0.22rem, transparent 0.24rem),
-      radial-gradient(circle at 1.7rem 50%, #c4c4c4 0 0.22rem, transparent 0.24rem),
-      radial-gradient(circle at 2.25rem 50%, #777777 0 0.22rem, transparent 0.24rem);
-    content: '';
-  }
-
-  &__content {
-    width: 100%;
-    gap: clamp(2rem, 5vw, 4rem);
-    padding-block: clamp(2rem, 5vw, 4.75rem);
-    padding-inline: clamp(2rem, 5vw, 4.75rem);
-  }
-
   &__eyebrow {
-    color: #c4c4c4;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
-  &__heading {
-    > p:last-child {
-      max-width: 39rem;
-      margin: 0;
-      color: #d0d0d0;
-      font-size: 1rem;
-      line-height: 1.7;
-    }
+  &__title {
+    display: block;
+
+    max-width: 14ch;
   }
 
   &__search {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+
     width: min(100%, 38rem);
+    min-width: 0;
   }
 
   &__results {
     margin: 0;
+
     color: #c4c4c4;
+
     font-family: var(--font-mono);
     font-size: 0.75rem;
-  }
-
-  @media (min-width: 42.0625rem) {
-    width: min(100% - 3rem, 74rem);
-    margin: clamp(2rem, 4vw, 4rem) auto 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
+    line-height: 1.5;
   }
 }
 
-.library-banner__eyebrow,
 .library-content__eyebrow,
 .component-card__meta {
   margin: 0;
+
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
+
   text-transform: uppercase;
 }
 
-h1,
 h2,
 h3 {
   font-family: var(--font-mono);
@@ -108,7 +80,7 @@ h1 {
     border-bottom: 1px solid var(--color-line);
     padding-bottom: 1.25rem;
 
-    > p {
+    >p {
       max-width: 24rem;
       margin: 0;
       color: var(--color-ink-muted);
@@ -131,10 +103,8 @@ h2 {
 
 .component-grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(100%, 16rem), 1fr)
-  );
+  grid-template-columns: repeat(auto-fill,
+      minmax(min(100%, 16rem), 1fr));
   gap: 1rem;
   align-items: stretch;
 }
@@ -195,7 +165,7 @@ h2 {
     flex-direction: column;
     padding: 1.25rem;
 
-    > p:last-child {
+    >p:last-child {
       margin: 0.7rem 0 0;
       color: var(--color-ink-muted);
       font-size: 0.9375rem;
@@ -288,7 +258,11 @@ h3 {
   }
 }
 
-@media (max-width: 42rem) {
+// ======================================================
+// Responsive — Tablet
+// ======================================================
+
+@media (max-width: bp.$tablet) {
   .library-content__heading,
   .library-empty {
     align-items: flex-start;
@@ -296,14 +270,49 @@ h3 {
   }
 }
 
-@keyframes terminal-boot {
-  from {
-    opacity: 0;
-    transform: translateY(1rem);
+// ======================================================
+// Responsive — Mobile
+// ======================================================
+
+@media (max-width: bp.$mobile) {
+  .library-content {
+    padding-block: 2.5rem;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .component-card {
+    &__preview {
+      min-height: 8rem;
+      padding: 1rem;
+    }
+
+    &__content {
+      padding: 1rem;
+    }
   }
 }
+
+// ======================================================
+// Touch Devices
+// ======================================================
+
+@media (hover: none) {
+  .component-card:hover {
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+// ======================================================
+// Accessibility — Reduced Motion
+// ======================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .component-card {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+

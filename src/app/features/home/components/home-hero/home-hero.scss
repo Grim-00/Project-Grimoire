@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 :host {
   display: block;
 }
@@ -7,129 +9,22 @@
 // ======================================================
 
 .hero {
-  width: min(100% - 3rem, 74rem);
-
-  margin-inline: auto;
-  padding-block: clamp(4rem, 9vw, 7.5rem);
-
-  background-image:
-    linear-gradient(#0000000d 1px, transparent 1px),
-    linear-gradient(90deg, #0000000d 1px, transparent 1px);
-
-  background-size: 1.5rem 1.5rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 // ======================================================
-// Terminal
+// Terminal Command
 // ======================================================
-
-.terminal {
-  min-width: 0;
-
-  overflow: hidden;
-
-  background: var(--color-terminal);
-
-  border: 1px solid var(--color-terminal);
-  border-radius: 12px;
-
-  box-shadow:
-    0.9rem 0.9rem 0
-    color-mix(in srgb, var(--color-shadow) 40%, transparent);
-
-  animation: terminal-boot 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-
-  &__bar {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-
-    min-width: 0;
-    min-height: 2.9rem;
-    padding: 0.5rem 1rem;
-
-    color: #c4c4c4;
-
-    border-bottom: 1px solid #454545;
-
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-
-    > span:last-child {
-      min-width: 0;
-
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  }
-
-  &__dots {
-    flex-shrink: 0;
-
-    color: var(--color-terminal-text);
-
-    font-size: 1rem;
-    letter-spacing: 0.15rem;
-    white-space: nowrap;
-  }
-
-  &__content {
-    min-width: 0;
-    padding: clamp(1.25rem, 5vw, 4.75rem);
-
-    color: var(--color-terminal-text);
-
-    font-family: var(--font-mono);
-  }
-
-  &__status {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.75rem 1rem;
-
-    margin-top: clamp(2.5rem, 7vw, 5.5rem);
-    padding-top: 1rem;
-
-    border-top: 1px solid #454545;
-  }
-}
-
-.terminal-command,
-.terminal__status {
-  color: #c4c4c4;
-
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
 
 .terminal-command {
-  margin: 0;
-
-  overflow-wrap: anywhere;
-
   span {
     color: var(--color-terminal-text);
   }
 }
 
-.terminal__status {
-  margin-bottom: 0;
-}
-
 // ======================================================
-// Hero Title
+// Animated Title
 // ======================================================
-
-h1 {
-  margin: 1.25rem 0 1.5rem;
-
-  font-size: clamp(2.5rem, 7vw, 6.25rem);
-  font-weight: 500;
-  letter-spacing: -0.08em;
-  line-height: 1.05;
-}
 
 .title {
   &__word {
@@ -152,11 +47,7 @@ h1 {
     clip-path: inset(0 100% 0 0);
 
     animation:
-      type-grimoire
-      var(--typing-duration)
-      steps(8, end)
-      var(--typing-delay)
-      both;
+      type-grimoire var(--typing-duration) steps(8, end) var(--typing-delay) both;
   }
 
   &__cursor {
@@ -170,32 +61,10 @@ h1 {
     background: var(--color-terminal-text);
 
     animation:
-      cursor-move
-      var(--typing-duration)
-      steps(8, end)
-      var(--typing-delay)
-      forwards,
+      cursor-move var(--typing-duration) steps(8, end) var(--typing-delay) forwards,
 
-      cursor-blink
-      900ms
-      steps(1, end)
-      calc(var(--typing-duration) + var(--typing-delay))
-      5;
+      cursor-blink 900ms steps(1, end) calc(var(--typing-duration) + var(--typing-delay)) 5;
   }
-}
-
-// ======================================================
-// Hero Description
-// ======================================================
-
-.hero__description {
-  max-width: 38rem;
-  margin: 0;
-
-  color: #d0d0d0;
-
-  font-size: clamp(0.9rem, 1.5vw, 1rem);
-  line-height: 1.7;
 }
 
 // ======================================================
@@ -206,13 +75,9 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-
-  margin-top: 2.25rem;
 }
 
 .button {
-  box-sizing: border-box;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -234,9 +99,9 @@ h1 {
   text-decoration: none;
 
   transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    transform 160ms ease;
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
 
   &:hover {
     transform: translateY(-0.2rem);
@@ -270,20 +135,29 @@ h1 {
 }
 
 // ======================================================
-// Animations
+// Terminal Status
 // ======================================================
 
-@keyframes terminal-boot {
-  from {
-    opacity: 0;
-    transform: translateY(1rem);
-  }
+.terminal-status {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  margin: clamp(2.5rem, 7vw, 5.5rem) 0 0;
+  padding-top: 1rem;
+
+  color: #c4c4c4;
+
+  border-top: 1px solid #454545;
+
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
+
+// ======================================================
+// Animations
+// ======================================================
 
 @keyframes type-grimoire {
   from {
@@ -312,78 +186,29 @@ h1 {
 }
 
 // ======================================================
-// Responsive — Tablet
-// ======================================================
-
-@media (max-width: 48rem) {
-  .hero {
-    width: min(100% - 2rem, 38rem);
-    padding-block: 4rem;
-  }
-
-  .terminal {
-    box-shadow:
-      0.5rem 0.5rem 0
-      color-mix(in srgb, var(--color-shadow) 40%, transparent);
-  }
-
-  h1 {
-    font-size: clamp(2rem, 7.5vw, 3.75rem);
-  }
-}
-
-// ======================================================
 // Responsive — Mobile
 // ======================================================
 
-@media (max-width: 30rem) {
+@media (max-width: bp.$mobile) {
   .hero {
-    padding-block: 2.5rem;
-  }
-
-  .terminal {
-    &__bar {
-      gap: 0.75rem;
-
-      padding-inline: 0.75rem;
-
-      font-size: 0.625rem;
-    }
-
-    &__dots {
-      font-size: 0.75rem;
-      letter-spacing: 0.1rem;
-    }
-
-    &__content {
-      padding: 1.25rem;
-    }
-
-    &__status {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-
-      margin-top: 2.5rem;
-    }
-  }
-
-  h1 {
-    margin: 1.5rem 0;
-
-    font-size: clamp(1.65rem, 8.5vw, 2.5rem);
-    line-height: 1.1;
+    padding-bottom: 2.5rem;
   }
 
   .hero__actions {
     flex-direction: column;
     align-items: stretch;
-
-    margin-top: 1.75rem;
   }
 
   .button {
     width: 100%;
+  }
+
+  .terminal-status {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    margin-top: 2.5rem;
   }
 }
 
@@ -398,11 +223,11 @@ h1 {
 }
 
 // ======================================================
-// Reduced Motion
+// Accessibility — Reduced Motion
 // ======================================================
 
 @media (prefers-reduced-motion: reduce) {
-  .terminal,
+
   .title__typed,
   .title__cursor {
     animation: none;

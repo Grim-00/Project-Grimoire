@@ -1,10 +1,116 @@
 <footer class="site-footer">
+
   <div class="site-footer__inner">
-    <a class="brand" routerLink="/" aria-label="Grimoire home">
-      <span class="brand__mark" aria-hidden="true">G</span>
-      <span>Grimoire</span>
-    </a>
-    <p>For interfaces that need a second draft.</p>
-    <span class="footer-note">A work in progress, by Grim.</span>
+
+    <!-- Main footer -->
+
+    <div class="site-footer__main">
+
+      <!-- Brand -->
+
+      <div class="footer-brand">
+
+        <a class="brand" routerLink="/" aria-label="Grimoire home">
+          <img class="brand__mark" src="/icons/pg-icon-tr-white.png" alt="" width="32" height="32" />
+
+          <div class="brand__title">
+            <span>Project</span>
+            <span class="brand__title-text">Grimoire</span>
+          </div>
+        </a>
+
+        <p class="footer-brand__description">
+          An interactive library of adaptable UI components
+          built for developers.
+        </p>
+
+        <div class="footer-brand__status">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span>[ system online ]</span>
+        </div>
+
+      </div>
+
+      <!-- Explore -->
+
+      <nav class="footer-nav" aria-labelledby="footer-explore-title">
+
+        <h2 id="footer-explore-title" class="footer-nav__heading">
+          / explore
+        </h2>
+
+        <ul class="footer-nav__list">
+          <li>
+            <a routerLink="/">Home</a>
+          </li>
+
+          <li>
+            <a routerLink="/library">Library</a>
+          </li>
+
+          <li>
+            <a routerLink="/changelog">Changelog</a>
+          </li>
+        </ul>
+
+      </nav>
+
+      <!-- Resources -->
+
+      <nav class="footer-nav" aria-labelledby="footer-resources-title">
+
+        <h2 id="footer-resources-title" class="footer-nav__heading">
+          / resources
+        </h2>
+
+        <ul class="footer-nav__list">
+          <li>
+            <a routerLink="/" fragment="about">
+              Manifesto
+            </a>
+          </li>
+
+          <li>
+            <a routerLink="/library" fragment="component-index-title">
+              Component index
+            </a>
+          </li>
+        </ul>
+
+      </nav>
+
+    </div>
+
+    <!-- Bottom bar -->
+
+    <div class="site-footer__bottom">
+
+      <p class="footer-copyright">
+        &copy; {{ currentYear }} Project Grimoire.
+      </p>
+
+      <div class="footer-actions">
+
+        @if (currentVersion) {
+        <a class="footer-version" routerLink="/changelog"
+          [attr.aria-label]="'View changelog for version ' + currentVersion">
+          v{{ currentVersion }}
+        </a>
+        }
+
+        <button type="button" class="back-to-top" (click)="scrollToTop()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+
+          Back to top
+        </button>
+
+      </div>
+
+    </div>
+
   </div>
+
 </footer>

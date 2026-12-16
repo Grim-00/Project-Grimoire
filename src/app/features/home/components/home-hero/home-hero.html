@@ -1,32 +1,46 @@
 <section class="hero" aria-labelledby="hero-title">
-  <div class="terminal">
-    <div class="terminal__bar" aria-hidden="true">
-      <span class="terminal__dots">● ● ●</span>
-      <span>grim@local: ~/grimoire</span>
-    </div>
-    <div class="terminal__content">
-      <p class="terminal-command">
-        <span aria-hidden="true">grim@grimoire:~$</span> open ./library
-      </p>
-      <h1 id="hero-title">
-        <span aria-hidden="true">&gt; </span>Project
-        <span class="title__word">
-          <span class="title__typed">Grimoire</span>
-          <span class="title__cursor" aria-hidden="true"></span>
-        </span>
-      </h1>
-      <p class="hero__description">
-        An interactive library of adaptable UI components for developers who want to make a good
-        starting point their own.
-      </p>
+
+  <app-terminal-panel headingId="hero-title" terminalLabel="grim@local: ~/grimoire">
+
+    <span terminal-eyebrow class="terminal-command">
+      <span aria-hidden="true">grim@grimoire:~$</span>
+      open ./library
+    </span>
+
+    <span terminal-title>
+      <span aria-hidden="true">&gt; </span>Project
+
+      <span class="title__word">
+        <span class="title__typed">Grimoire</span>
+        <span class="title__cursor" aria-hidden="true"></span>
+      </span>
+    </span>
+
+    <span terminal-description>
+      An interactive library of adaptable UI components for developers
+      who want to make a good starting point their own.
+    </span>
+
+    <div terminal-body>
+
       <div class="hero__actions">
-        <a class="button button--primary" href="#components">Explore components</a>
-        <a class="button button--quiet" href="#about">Read the manifesto <span aria-hidden="true">&rarr;</span></a>
+        <a class="button button--primary" href="#components">
+          Explore components
+        </a>
+
+        <a class="button button--quiet" href="#about">
+          Read the manifesto
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
-      <p class="terminal__status">
+
+      <p class="terminal-status">
         <span>[ system ready ]</span>
         <span>mode: explore</span>
       </p>
+
     </div>
-  </div>
+
+  </app-terminal-panel>
+
 </section>

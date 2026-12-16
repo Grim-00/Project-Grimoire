@@ -1,0 +1,70 @@
+<article class="release" [class.release--latest]="latest()" [attr.aria-labelledby]="'release-title' + entry().version">
+    <!-- Release metadata -->
+
+    <div class="release__meta">
+        <div class="release__version-group">
+            <span class="release__version">
+                v{{entry().version}}
+            </span>
+
+            @if (latest()) {
+            <span class="release__badge">Latest</span>
+            }
+        </div>
+
+        @if (entry().date; as date) {
+        <time class="release__date" [attr.datetime]="date">
+            {{date}}
+        </time>
+        }
+    </div>
+
+    <!-- Release heading -->
+
+    <header class="release__heading">
+        <h3 [id]="'release-title-' + entry().version">
+            {{entry().title}}
+        </h3>
+        <p class="release__description">
+            {{entry().description}}
+        </p>
+    </header>
+
+    <!-- Release changes -->
+
+    @if (changeGroups().length > 0) {
+
+    <div class="release__changes">
+
+        @for (group of changeGroups(); track group.id) {
+
+        <section class="change-group" [attr.data-change-type]="group.id">
+
+            <h4 class="change-group__heading">
+
+                <span class="change-group__symbol" aria-hidden="true">
+                    {{ group.symbol }}
+                </span>
+
+                {{ group.label }}
+
+            </h4>
+
+            <ul class="change-group__list">
+
+                @for (change of group.items; track $index) {
+
+                <li>{{ change }}</li>
+
+                }
+
+            </ul>
+
+        </section>
+
+        }
+
+    </div>
+
+    }
+</article>

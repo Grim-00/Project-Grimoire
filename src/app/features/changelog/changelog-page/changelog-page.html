@@ -1,0 +1,114 @@
+<main class="changelog-page" id="main-content" tabindex="-1">
+
+    <!-- Changelog Banner -->
+
+    <section class="changelog-banner" aria-labelledby="changelog-title">
+
+        <app-terminal-panel headingId="changelog-title" terminalLabel="grim@local: ~/grimoire/changelog">
+
+            <span terminal-eyebrow class="changelog-banner__eyebrow">
+                / system updates
+            </span>
+
+            <span terminal-title class="changelog-banner__title">
+                Changelog
+            </span>
+
+            <span terminal-description>
+                Every update writes a new page in the Grimoire.
+                Explore new components, improvements and fixes
+                as the library continues to grow.
+            </span>
+
+            <div terminal-body class="changelog-banner__status">
+
+                @if (latestRelease; as release) {
+
+                <span class="changelog-banner__version">
+                    v{{ release.version }}
+                </span>
+
+                <span>
+                    [ latest version ]
+                </span>
+
+                } @else {
+
+                <span>[ no releases yet ]</span>
+
+                }
+
+            </div>
+
+        </app-terminal-panel>
+
+    </section>
+
+    <!-- Release History -->
+
+    <section class="release-history section" aria-labelledby="release-history-title">
+
+        <div class="container release-history__container">
+
+            <!-- History Heading -->
+
+            <header class="release-history__heading">
+
+                <div>
+
+                    <p class="release-history__eyebrow">
+                        / release history
+                    </p>
+
+                    <h2 id="release-history-title">
+                        Release history
+                    </h2>
+
+                </div>
+
+                <p class="release-history__count">
+                    {{ entries.length }}
+                    {{ entries.length === 1 ? 'release' : 'releases' }}
+                    recorded
+                </p>
+
+            </header>
+
+            <!-- Release Timeline -->
+
+            @if (entries.length > 0) {
+
+            <ol class="release-timeline">
+
+                @for (
+                entry of entries;
+                track entry.version;
+                let isLatest = $first
+                ) {
+
+                <li class="release-timeline__item" [class.release-timeline__item--latest]="isLatest"
+                    [id]="'v' + entry.version">
+
+                    <app-changelog-entry [entry]="entry" [latest]="isLatest" />
+
+                </li>
+
+                }
+
+            </ol>
+
+            } @else {
+
+            <div class="release-history__empty">
+
+                <p>No releases recorded yet.</p>
+
+            </div>
+
+            }
+
+        </div>
+
+    </section>
+
+</main>
